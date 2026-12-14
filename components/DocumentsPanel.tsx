@@ -1,12 +1,14 @@
 'use client';
 import { useState, type FormEvent } from 'react';
-import { Badge, Button, Card, ErrorBox, Select } from './ui';
+import { Badge, Button, Card, ErrorBox, Select, TableWrap, th } from './ui';
 import { api, openDocument } from '@/lib/api';
+import { DOC_TYPE_FA } from '@/lib/fa';
 import type { Obj } from '@/lib/types';
 
 export const DOC_TYPES = ['passport', 'diploma', 'transcript', 'language_certificate', 'photo', 'other'];
+export const DOC_TYPE_OPTIONS = DOC_TYPES.map((t) => ({ value: t, label: DOC_TYPE_FA[t] }));
 
-/** Student documents: list, upload, delete, download. `editable` mirrors the backend rule. */
+/** Student documents: list, upload, delete, view, download. `editable` mirrors the backend rule. */
 export function DocumentsPanel({ appId, docs, requests, editable, missing, onChange }: {
   appId: string; docs: Obj[]; requests: Obj[]; editable: boolean; missing: string[]; onChange(): void;
 }) {
@@ -15,6 +17,7 @@ export function DocumentsPanel({ appId, docs, requests, editable, missing, onCha
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const open = requests.filter((r) => !r.fulfilled_at);
+  const link = 'font-semibold text-brand hover:underline';
 
   async function upload(e: FormEvent) {
     e.preventDefault();
@@ -42,38 +45,42 @@ export function DocumentsPanel({ appId, docs, requests, editable, missing, onCha
   }
 
   return (
-    <Card title="Documents">
-      {missing.length > 0 && <p className="mb-3 rounded bg-amber-50 p-2 text-sm text-amber-800">Still required: {missing.join(', ')}</p>}
+    <Card title="مدارک">
+      {missing.length > 0 && <p className="mb-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">مدارک لازم: {missing.map((m) => DOC_TYPE_FA[m] ?? m).join('، ')}</p>}
       {open.map((r) => (
-        <p key={r.id} className="mb-2 rounded bg-orange-50 p-2 text-sm text-orange-800">Requested by admin: <b>{r.document_type}</b> {r.message && `— ${r.message}`}</p>
+        <p key={r.id} className="mb-3 rounded-2xl bg-orange-50 px-4 py-3 text-sm text-orange-800">کارشناس این مدرک را خواسته است: <b>{DOC_TYPE_FA[r.document_type] ?? r.document_type}</b>{r.message && ` — ${r.message}`}</p>
       ))}
       <ErrorBox error={error} />
-      <table className="mb-3 w-full text-sm">
-        <thead className="text-left text-xs uppercase text-zinc-500"><tr><th className="p-1">Type</th><th className="p-1">File</th><th className="p-1">Status</th><th className="p-1" /></tr></thead>
-        <tbody>
-          {docs.map((d) => (
-            <tr key={d.id} className="border-t border-zinc-100">
-              <td className="p-1">{d.type}</td>
-              <td className="p-1">{d.file_name}</td>
-              <td className="p-1"><Badge value={d.status} />{d.review_comment && <span className="ml-1 text-xs text-red-700">{d.review_comment}</span>}</td>
-              <td className="space-x-2 p-1 text-right">
-                <button className="text-blue-700 underline" onClick={() => openFile(d.id, true)}>view</button>
-                <button className="text-blue-700 underline" onClick={() => openFile(d.id, false)}>download</button>
-                {editable && d.status !== 'accepted' && <button className="text-red-700 underline" onClick={() => remove(d.id)}>delete</button>}
-              </td>
-            </tr>
-          ))}
-          {docs.length === 0 && <tr><td className="p-2 text-zinc-500" colSpan={4}>No documents uploaded.</td></tr>}
-        </tbody>
-      </table>
+      <TableWrap>
+        <table className="w-full text-sm">
+          <thead><tr><th className={th}>نوع</th><th className={th}>فایل</th><th className={th}>وضعیت</th><th className={th} /></tr></thead>
+          <tbody>
+            {docs.map((d) => (
+              <tr key={d.id} className="border-t border-slate-100">
+                <td className="p-3 font-semibold">{DOC_TYPE_FA[d.type] ?? d.type}</td>
+                <td className="max-w-48 truncate p-3" dir="ltr" title={d.file_name}>{d.file_name}</td>
+                <td className="p-3"><Badge value={d.status} />{d.review_comment && <span className="ms-2 text-xs text-red-700">{d.review_comment}</span>}</td>
+                <td className="p-3"><div className="flex justify-end gap-3 whitespace-nowrap">
+                  <button className={link} onClick={() => openFile(d.id, true)}>مشاهده</button>
+                  <button className={link} onClick={() => openFile(d.id, false)}>دانلود</button>
+                  {editable && d.status !== 'accepted' && <button className="font-semibold text-red-700 hover:underline" onClick={() => remove(d.id)}>حذف</button>}
+                </div></td>
+              </tr>
+            ))}
+            {docs.length === 0 && <tr><td className="p-4 text-muted" colSpan={4}>هنوز مدرکی بارگذاری نشده است.</td></tr>}
+          </tbody>
+        </table>
+      </TableWrap>
       {editable ? (
-        <form onSubmit={upload} className="flex flex-wrap items-end gap-3">
-          <div className="w-52"><Select label="Type" value={type} onChange={(e) => setType(e.target.value)} options={DOC_TYPES} /></div>
-          <div className="mb-3 text-sm"><label htmlFor={`file-${appId}`} className="mb-1 block text-zinc-600">File (PDF/JPG/PNG/WEBP, ≤10 MB)</label>
-            <input id={`file-${appId}`} type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></div>
-          <div className="mb-3"><Button disabled={!file || busy}>{busy ? 'Uploading…' : 'Upload'}</Button></div>
+        <form onSubmit={upload} className="mt-5 flex flex-wrap items-end gap-4 rounded-3xl bg-slate-50/80 p-4">
+          <div className="w-52"><Select label="نوع مدرک" value={type} onChange={(e) => setType(e.target.value)} options={DOC_TYPE_OPTIONS} /></div>
+          <div className="mb-4 text-sm">
+            <label htmlFor={`file-${appId}`} className="mb-1.5 block text-xs font-bold text-slate-500">فایل <bdi dir="ltr">(PDF / JPG / PNG / WEBP)</bdi> — حداکثر ۱۰ مگابایت</label>
+            <input id={`file-${appId}`} type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" className="text-xs file:me-3 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-xs file:font-bold file:text-brand" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          </div>
+          <div className="mb-4"><Button disabled={!file || busy}>{busy ? 'در حال بارگذاری…' : 'بارگذاری'}</Button></div>
         </form>
-      ) : <p className="text-xs text-zinc-500">Documents can only be changed while the application is a draft or when documents are requested.</p>}
+      ) : <p className="mt-3 text-xs text-muted">مدارک فقط در حالت پیش‌نویس یا وقتی کارشناس مدرک می‌خواهد قابل تغییر است.</p>}
     </Card>
   );
 }

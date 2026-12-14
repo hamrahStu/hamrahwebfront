@@ -10,7 +10,7 @@ export function DebugPanel() {
   const [sel, setSel] = useState<number | null>(null);
   const picked = calls.find((c) => c.id === sel);
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-zinc-300 bg-zinc-900 text-xs text-zinc-100">
+    <div dir="ltr" className="fixed inset-x-0 bottom-0 z-50 border-t border-zinc-300 bg-zinc-900 text-xs text-zinc-100">
       <button className="flex w-full items-center justify-between px-3 py-1.5" onClick={() => setOpen(!open)}>
         <span>API calls ({calls.length}) · {API_URL}</span><span>{open ? '▼' : '▲'}</span>
       </button>

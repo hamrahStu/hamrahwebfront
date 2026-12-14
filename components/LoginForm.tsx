@@ -4,6 +4,10 @@ import { useRouter } from 'next/navigation';
 import { A, Button, Card, ErrorBox, Field, OkBox } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { api } from '@/lib/api';
+import { faMessage } from '@/lib/errors';
+
+/** Where to go after login when the user clicked "apply" while logged out. */
+export const NEXT_KEY = 'hw:next';
 
 export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
   const { login, logout } = useAuth();
@@ -21,35 +25,39 @@ export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
       const me = await login(email, password);
       if (audience === 'admin' && me.role !== 'admin') {
         await logout();
-        throw new Error('This account is not an admin. Use the student login instead.');
+        throw new Error('این حساب مدیر نیست. از ورود دانشجویان استفاده کنید.');
       }
       if (audience === 'student' && me.role === 'admin') {
         await logout();
-        throw new Error('This is an admin account. Use the admin login (/admin/login).');
+        throw new Error('این حساب مدیر است. از «ورود مدیران» وارد شوید.');
       }
-      router.push(audience === 'admin' ? '/admin' : '/dashboard');
+      const next = sessionStorage.getItem(NEXT_KEY);
+      sessionStorage.removeItem(NEXT_KEY);
+      router.push(audience === 'admin' ? '/admin' : next && next.startsWith('/') ? next : '/dashboard');
     } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
   }
   async function forgot() {
     setError(null); setInfo(null);
-    try { const r = await api<{ message: string }>('/auth/forgot-password', { json: { email }, auth: false }); setInfo(r.message); }
+    try { const r = await api<{ message: string }>('/auth/forgot-password', { json: { email }, auth: false }); setInfo(faMessage(r.message)); }
     catch (err) { setError((err as Error).message); }
   }
   return (
-    <div className="mx-auto max-w-sm">
-      <Card title={audience === 'admin' ? 'Admin log in' : 'Student log in'}>
+    <div className="mx-auto max-w-md pt-6">
+      <Card title={audience === 'admin' ? 'ورود مدیران' : 'ورود دانشجویان'}>
         <form onSubmit={submit}>
-          <Field label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          <Field label="Password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Field label="ایمیل" type="email" required ltr value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Field label="رمز عبور" type="password" required ltr value={password} onChange={(e) => setPassword(e.target.value)} />
           <ErrorBox error={error} /><OkBox msg={info} />
-          <div className="flex items-center gap-3">
-            <Button disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</Button>
-            <button type="button" className="text-sm text-blue-700 underline" onClick={forgot} disabled={!email}>Forgot password?</button>
+          <div className="flex items-center justify-between gap-3">
+            <Button disabled={busy}>{busy ? 'در حال ورود…' : 'ورود'}</Button>
+            <button type="button" className="text-sm font-semibold text-brand disabled:opacity-40" onClick={forgot} disabled={!email}>رمز عبور را فراموش کرده‌اید؟</button>
           </div>
         </form>
-        {audience === 'student'
-          ? <p className="mt-3 text-sm">No account? <A href="/register">Register</A> · Staff? <A href="/admin/login">Admin login</A></p>
-          : <p className="mt-3 text-sm">Not staff? <A href="/login">Student login</A></p>}
+        <p className="mt-5 text-sm text-muted">
+          {audience === 'student'
+            ? <>حساب ندارید؟ <A href="/register">ثبت‌نام</A> · مدیر هستید؟ <A href="/admin/login">ورود مدیران</A></>
+            : <>دانشجو هستید؟ <A href="/login">ورود دانشجویان</A></>}
+        </p>
       </Card>
     </div>
   );

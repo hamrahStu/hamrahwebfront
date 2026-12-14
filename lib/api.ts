@@ -1,3 +1,5 @@
+import { faMessage } from './errors';
+import { DOC_TYPE_FA, FIELD_FA } from './fa';
 import { recordCall } from './debug';
 import type { Obj } from './types';
 
@@ -24,10 +26,10 @@ export class ApiError extends Error {
 
 function messageOf(status: number, body: Obj | null): string {
   const m = body?.message;
-  const base = Array.isArray(m) ? m.join('; ') : typeof m === 'string' ? m : `Request failed (${status})`;
+  const base = faMessage(Array.isArray(m) ? m.map(faMessage).join('؛ ') : typeof m === 'string' ? m : `Request failed (${status})`);
   const extra: string[] = [];
-  if (body?.missing_details?.length) extra.push(`missing details: ${body.missing_details.join(', ')}`);
-  if (body?.missing_documents?.length) extra.push(`missing documents: ${body.missing_documents.join(', ')}`);
+  if (body?.missing_details?.length) extra.push(`اطلاعات ناقص: ${body.missing_details.map((k: string) => FIELD_FA[k] ?? k).join('، ')}`);
+  if (body?.missing_documents?.length) extra.push(`مدارک ناقص: ${body.missing_documents.map((k: string) => DOC_TYPE_FA[k] ?? k).join('، ')}`);
   if (body?.errors?.length) extra.push(body.errors.join('; '));
   return extra.length ? `${base} (${extra.join(' | ')})` : base;
 }
@@ -66,7 +68,7 @@ export async function api<T = Obj>(path: string, opts: Options = {}, retried = f
     });
   } catch {
     recordCall({ method, path, status: 'ERR', ms: Math.round(performance.now() - started), body: 'Network error: is the backend running?' });
-    throw new ApiError(0, null, `Cannot reach the API at ${API_URL}. Is the backend running?`);
+    throw new ApiError(0, null, faMessage('Cannot reach the API'));
   }
   const text = await res.text();
   recordCall({ method, path, status: res.status, ms: Math.round(performance.now() - started), body: text });

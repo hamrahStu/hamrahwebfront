@@ -2,19 +2,24 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from './ui';
+import { NEXT_KEY } from './LoginForm';
 import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import type { Obj } from '@/lib/types';
 
 /** Creates a draft application (or opens the existing one) and goes to the wizard. */
-export function ApplyButton({ programId, term, disabled }: { programId: number; term?: string; disabled?: boolean }) {
-  const { user } = useAuth();
+export function ApplyButton({ programId, term, disabled, label = 'ثبت درخواست', small }: { programId: number; term?: string; disabled?: boolean; label?: string; small?: boolean }) {
+  const { user, loading } = useAuth();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function apply() {
-    if (!user) return router.push('/login');
+    if (!user) {
+      sessionStorage.setItem(NEXT_KEY, `/programs/${programId}`);
+      return router.push('/login');
+    }
+    if (user.role === 'admin') { setError('مدیران نمی‌توانند درخواست ثبت کنند.'); return; }
     setBusy(true); setError(null);
     try {
       const app = await api<Obj>('/applications', { json: { program_id: programId, ...(term ? { academic_term: term } : {}) } });
@@ -29,9 +34,9 @@ export function ApplyButton({ programId, term, disabled }: { programId: number; 
     } finally { setBusy(false); }
   }
   return (
-    <span>
-      <Button onClick={apply} disabled={busy || disabled}>{busy ? '…' : 'Apply'}</Button>
-      {error && <span className="ml-2 text-xs text-red-700">{error}</span>}
-    </span>
+    <div>
+      <Button onClick={apply} disabled={busy || loading || disabled} small={small} className="w-full">{busy || loading ? '…' : disabled ? 'ثبت‌نام بسته است' : label}</Button>
+      {error && <p className="mt-1 text-xs text-red-700">{error}</p>}
+    </div>
   );
 }

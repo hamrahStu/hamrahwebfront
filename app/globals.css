@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+@theme inline {
+  --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #d71a4a;
+  --color-brand-dark: #b0123a;
+  --color-brand-soft: #fff1f4;
+  --color-ink: #1c2438;
+  --color-muted: #64708a;
 }
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-ink);
+  background: linear-gradient(135deg, #fff4f7 0%, #f8f9fd 45%, #edf1fb 100%) fixed;
+  min-height: 100vh;
+}
+::selection { background: rgba(215, 26, 74, 0.18); }

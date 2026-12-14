@@ -1,12 +1,14 @@
 'use client';
 import { useState } from 'react';
-import { RequireAuth } from '@/components/RequireAuth';
-import { A, Button, Card, ErrorBox, Field, Loading, Pager } from '@/components/ui';
+import Link from 'next/link';
+import { A, Button, Card, Empty, ErrorBox, Field, Loading, PageHeader, Pager } from '@/components/ui';
 import { api } from '@/lib/api';
+import { FIELD_FA, detailValue } from '@/lib/fa';
+import { Badge } from '@/components/ui';
 import { useApi } from '@/lib/use-api';
 import type { Obj } from '@/lib/types';
 
-function Content() {
+export default function StudentsPage() {
   const [q, setQ] = useState('');
   const [applied, setApplied] = useState('');
   const [page, setPage] = useState(1);
@@ -16,37 +18,48 @@ function Content() {
   const list = useApi<Obj>(`/admin/students?${qs}`);
   return (
     <>
-      <h1 className="mb-3 text-xl font-bold">Students</h1>
+      <PageHeader title="دانشجویان" />
       <Card>
-        <form className="flex items-end gap-3" onSubmit={(e) => { e.preventDefault(); setApplied(q); setPage(1); }}>
-          <div className="w-64"><Field label="Name contains" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-          <div className="mb-3"><Button>Search</Button></div>
+        <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); setApplied(q); setPage(1); }}>
+          <div className="w-72"><Field label="نام شامل" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+          <div className="mb-4"><Button>جستجو</Button></div>
         </form>
       </Card>
       <ErrorBox error={list.error} />{list.loading && <Loading />}
-      {list.data && (
-        <>
-          <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200 bg-white text-sm">
-            {list.data.data.map((s: Obj) => (
-              <li key={s.id} className="flex items-center justify-between p-2">
-                <span><b>{s.full_name}</b> <span className="text-zinc-500">{s.phone}</span></span>
-                <button className="text-blue-700 underline" onClick={async () => setDetail(await api<Obj>(`/admin/students/${s.id}`))}>view</button>
-              </li>
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
+        {list.data && (
+          <div>
+            {list.data.data.length === 0 ? <Empty>دانشجویی پیدا نشد.</Empty> : (
+              <ul className="divide-y divide-slate-100 rounded-3xl border border-rose-200/60 bg-white/80 text-sm">
+                {list.data.data.map((s: Obj) => (
+                  <li key={s.id} className="flex items-center justify-between gap-3 p-4">
+                    <span dir="auto"><b>{s.full_name || 'بدون نام'}</b> <span className="text-muted" dir="ltr">{s.phone}</span></span>
+                    <button className="font-bold text-brand" onClick={async () => setDetail(await api<Obj>(`/admin/students/${s.id}`))}>مشاهده</button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Pager page={page} limit={15} total={list.data.total} onPage={setPage} />
+          </div>
+        )}
+        {detail && (
+          <Card title={detail.profile.full_name ?? 'دانشجو'} right={<button className="text-sm font-semibold text-muted" onClick={() => setDetail(null)}>بستن</button>}>
+            <p className="mb-4 text-sm text-muted" dir="ltr" style={{ textAlign: 'right' }}>{detail.email}</p>
+            <h3 className="mb-2 text-sm font-extrabold">درخواست‌ها</h3>
+            {detail.applications.length === 0 && <p className="text-sm text-muted">درخواست ارسال‌شده‌ای ندارد.</p>}
+            {detail.applications.map((a: Obj) => (
+              <p key={a.id} className="flex items-center justify-between gap-2 border-b border-slate-100 py-2 text-sm"><Link href={`/admin/applications/${a.id}`} className="font-bold text-brand" dir="auto">{a.programs?.title}</Link><Badge value={a.status} /></p>
             ))}
-          </ul>
-          <Pager page={page} limit={15} total={list.data.total} onPage={setPage} />
-        </>
-      )}
-      {detail && (
-        <Card title={`${detail.profile.full_name} · ${detail.email}`} right={<button className="text-sm underline" onClick={() => setDetail(null)}>close</button>}>
-          <h3 className="mb-1 text-sm font-semibold">Applications</h3>
-          {detail.applications.map((a: Obj) => <p key={a.id} className="text-sm"><A href={`/admin/applications/${a.id}`}>{a.programs?.title}</A> — {a.status}</p>)}
-          {detail.applications.length === 0 && <p className="text-sm text-zinc-500">No submitted applications.</p>}
-          <h3 className="mt-3 mb-1 text-sm font-semibold">Details</h3>
-          <pre className="overflow-auto rounded bg-zinc-50 p-2 text-xs">{JSON.stringify(detail.details, null, 2)}</pre>
-        </Card>
-      )}
+            <h3 className="mb-2 mt-5 text-sm font-extrabold">اطلاعات ثبت‌شده</h3>
+            {detail.details ? (
+              <dl>{Object.entries(detail.details).filter(([k]) => FIELD_FA[k]).map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-3 border-b border-slate-100 py-2 text-sm"><dt className="text-muted">{FIELD_FA[k]}</dt><dd className="font-bold" dir="auto">{detailValue(v)}</dd></div>
+              ))}</dl>
+            ) : <p className="text-sm text-muted">هنوز اطلاعاتی ثبت نکرده است.</p>}
+          </Card>
+        )}
+      </div>
+      <p className="mt-4 text-sm"><A href="/admin">← نمای کلی</A></p>
     </>
   );
 }
-export default function StudentsPage() { return <RequireAuth admin><Content /></RequireAuth>; }
