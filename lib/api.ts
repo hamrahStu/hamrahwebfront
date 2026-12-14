@@ -1,0 +1,95 @@
+import { recordCall } from './debug';
+import type { Obj } from './types';
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4010/api';
+
+// DEV ONLY: tokens live in localStorage so the console is easy to use.
+// For production they should move to httpOnly cookies set by the backend / a Next route.
+const ACCESS = 'hw_access';
+const REFRESH = 'hw_refresh';
+const isBrowser = () => typeof window !== 'undefined';
+
+export const tokens = {
+  get access() { return isBrowser() ? localStorage.getItem(ACCESS) : null; },
+  get refresh() { return isBrowser() ? localStorage.getItem(REFRESH) : null; },
+  set(access: string, refresh: string) { localStorage.setItem(ACCESS, access); localStorage.setItem(REFRESH, refresh); },
+  clear() { localStorage.removeItem(ACCESS); localStorage.removeItem(REFRESH); },
+};
+
+export class ApiError extends Error {
+  constructor(public status: number, public body: Obj | null, message: string) {
+    super(message);
+  }
+}
+
+function messageOf(status: number, body: Obj | null): string {
+  const m = body?.message;
+  const base = Array.isArray(m) ? m.join('; ') : typeof m === 'string' ? m : `Request failed (${status})`;
+  const extra: string[] = [];
+  if (body?.missing_details?.length) extra.push(`missing details: ${body.missing_details.join(', ')}`);
+  if (body?.missing_documents?.length) extra.push(`missing documents: ${body.missing_documents.join(', ')}`);
+  if (body?.errors?.length) extra.push(body.errors.join('; '));
+  return extra.length ? `${base} (${extra.join(' | ')})` : base;
+}
+
+let refreshing: Promise<boolean> | null = null;
+async function tryRefresh(): Promise<boolean> {
+  const refresh = tokens.refresh;
+  if (!refresh) return false;
+  refreshing ??= (async () => {
+    try {
+      const r = await fetch(`${API_URL}/auth/refresh`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: refresh }),
+      });
+      if (!r.ok) return false;
+      const d = await r.json();
+      tokens.set(d.accessToken, d.refreshToken);
+      return true;
+    } catch { return false; } finally { setTimeout(() => { refreshing = null; }, 0); }
+  })();
+  return refreshing;
+}
+
+interface Options { method?: string; json?: unknown; form?: FormData; auth?: boolean }
+
+export async function api<T = Obj>(path: string, opts: Options = {}, retried = false): Promise<T> {
+  const method = opts.method ?? (opts.json || opts.form ? 'POST' : 'GET');
+  const headers: Record<string, string> = {};
+  if (opts.json !== undefined) headers['content-type'] = 'application/json';
+  const token = opts.auth === false ? null : tokens.access;
+  if (token) headers.authorization = `Bearer ${token}`;
+  const started = performance.now();
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method, headers, body: opts.form ?? (opts.json !== undefined ? JSON.stringify(opts.json) : undefined),
+    });
+  } catch {
+    recordCall({ method, path, status: 'ERR', ms: Math.round(performance.now() - started), body: 'Network error: is the backend running?' });
+    throw new ApiError(0, null, `Cannot reach the API at ${API_URL}. Is the backend running?`);
+  }
+  const text = await res.text();
+  recordCall({ method, path, status: res.status, ms: Math.round(performance.now() - started), body: text });
+  if (res.status === 401 && token && !retried && (await tryRefresh())) return api<T>(path, opts, true);
+  const body = text ? (() => { try { return JSON.parse(text) as Obj; } catch { return null; } })() : null;
+  if (!res.ok) {
+    if (res.status === 401 && token) { tokens.clear(); window.dispatchEvent(new Event('hw:logout')); }
+    throw new ApiError(res.status, body, messageOf(res.status, body));
+  }
+  return body as T;
+}
+
+/**
+ * Opens (inline=true) or downloads a stored document. The tab is opened first, inside the click,
+ * so the browser's popup blocker allows it; then it is pointed at the 60-second signed link.
+ */
+export async function openDocument(path: string, inline: boolean) {
+  const tab = window.open('', '_blank');
+  try {
+    const r = await api<{ url: string }>(`${path}?inline=${inline}`);
+    if (tab) tab.location.href = r.url; else window.location.href = r.url;
+  } catch (err) {
+    tab?.close();
+    throw err;
+  }
+}
