@@ -6,7 +6,7 @@ export const STATUS_FA: Record<string, string> = {
   approved: 'تأیید شده', rejected: 'رد شده', completed: 'تکمیل شده',
 };
 export const DOC_STATUS_FA: Record<string, string> = { uploaded: 'بارگذاری‌شده', accepted: 'تأیید شده', rejected: 'رد شده' };
-export const AVAIL_FA: Record<string, string> = { Available: 'ثبت‌نام باز', Closed: 'بسته', 'Quota Full': 'ظرفیت تکمیل' };
+export const AVAIL_FA: Record<string, string> = { Available: 'ثبت‌نام باز', باز: 'ثبت‌نام باز', Closed: 'بسته', 'Quota Full': 'ظرفیت تکمیل' };
 export const DOC_TYPE_FA: Record<string, string> = {
   passport: 'پاسپورت', diploma: 'دیپلم', transcript: 'ریز نمرات', language_certificate: 'مدرک زبان', photo: 'عکس', other: 'سایر',
 };

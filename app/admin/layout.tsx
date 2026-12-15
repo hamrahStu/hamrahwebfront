@@ -3,7 +3,6 @@ import { Suspense, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { RequireAuth } from '@/components/RequireAuth';
 import { Shell } from '@/components/Shell';
-import { SiteFooter, SiteHeader } from '@/components/SiteHeader';
 import { IconCap, IconFile, IconGrid, IconUpload, IconUsers } from '@/components/icons';
 import { Loading } from '@/components/ui';
 import { useApi } from '@/lib/use-api';
@@ -25,7 +24,7 @@ function AdminShell({ children }: { children: ReactNode }) {
 function AdminGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   if (pathname === '/admin/login') {
-    return (<><Suspense fallback={null}><SiteHeader /></Suspense><main className="mx-auto max-w-7xl px-4 py-8">{children}</main><SiteFooter /></>);
+    return <main className="grid min-h-screen place-items-center bg-slate-100 px-4 py-10">{children}</main>;
   }
   return <RequireAuth admin><AdminShell>{children}</AdminShell></RequireAuth>;
 }

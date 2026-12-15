@@ -19,6 +19,22 @@ export default function Dashboard() {
       <PageHeader title={`سلام ${user?.fullName ?? ''} 👋`} sub="خلاصهٔ وضعیت درخواست‌های شما"
         right={<Link href="/programs" className={btn}>+ درخواست جدید</Link>} />
       <ErrorBox error={apps.error ?? notes.error} />
+      {(() => {
+        const draft = list.find((a) => a.status === 'draft');
+        const todo = list.find((a) => a.status === 'documents_required');
+        const next = todo ?? draft;
+        if (!next) return null;
+        return (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-gradient-to-l from-brand to-[#8f0f33] p-5 text-white shadow-[0_14px_40px_rgba(215,26,74,0.25)] md:p-6">
+            <div>
+              <div className="text-xs font-bold text-white/75">{todo ? 'اقدام لازم' : 'قدم بعدی'}</div>
+              <div className="mt-1 text-lg font-extrabold">{todo ? 'کارشناس مدرک جدیدی از شما خواسته است' : 'درخواست ناتمام خود را کامل کنید'}</div>
+              <div className="mt-1 text-sm text-white/80" dir="auto">{tr('title', next.programs?.title) || `برنامه ${next.program_id}`}</div>
+            </div>
+            <Link href={`/applications/${next.id}`} className="inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-bold text-brand transition hover:bg-rose-50">{todo ? 'بارگذاری مدرک' : 'ادامهٔ درخواست'}</Link>
+          </div>
+        );
+      })()}
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat label="کل درخواست‌ها" value={list.length} />
         <Stat label="پیش‌نویس (ناتمام)" value={count((a) => a.status === 'draft')} />

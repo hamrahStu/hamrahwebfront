@@ -1,6 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
-import { A, Button, Card, ErrorBox, Field, OkBox } from '@/components/ui';
+import { A, Button, ErrorBox, Field, OkBox } from '@/components/ui';
+import { AuthShell, PasswordField } from '@/components/AuthShell';
 import { api } from '@/lib/api';
 import { faMessage } from '@/lib/errors';
 
@@ -21,17 +22,20 @@ export default function RegisterPage() {
     } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
   }
   return (
-    <div className="mx-auto max-w-md pt-6">
-      <Card title="ساخت حساب کاربری">
-        <form onSubmit={submit}>
-          <Field label="نام و نام خانوادگی" required minLength={2} value={fullName} onChange={(e) => setFullName(e.target.value)} />
-          <Field label="ایمیل" type="email" required ltr value={email} onChange={(e) => setEmail(e.target.value)} />
-          <Field label="رمز عبور" type="password" required minLength={8} ltr hint="حداقل ۸ کاراکتر" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <ErrorBox error={error} /><OkBox msg={info} />
-          <Button disabled={busy}>{busy ? 'در حال ساخت حساب…' : 'ثبت‌نام'}</Button>
-        </form>
-        <p className="mt-5 text-sm text-muted">قبلاً ثبت‌نام کرده‌اید؟ <A href="/login">ورود</A> (ابتدا باید ایمیل خود را تأیید کنید)</p>
-      </Card>
-    </div>
+    <AuthShell
+      title="ساخت حساب کاربری"
+      sub="ثبت‌نام رایگان است و کمتر از یک دقیقه طول می‌کشد."
+      points={['برنامهٔ مناسب را پیدا و درخواست خود را ثبت کنید', 'اطلاعات و مدارک هر مرحله ذخیره می‌شود؛ هر وقت خواستید ادامه دهید', 'وضعیت پرونده را لحظه‌به‌لحظه ببینید']}
+      footer={<>قبلاً ثبت‌نام کرده‌اید؟ <A href="/login">ورود</A></>}
+    >
+      <form onSubmit={submit}>
+        <Field label="نام و نام خانوادگی" required minLength={2} autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+        <Field label="ایمیل" type="email" required ltr autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <PasswordField label="رمز عبور" required minLength={8} autoComplete="new-password" hint="حداقل ۸ کاراکتر" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <ErrorBox error={error} /><OkBox msg={info} />
+        <Button disabled={busy} className="w-full">{busy ? 'در حال ساخت حساب…' : 'ثبت‌نام'}</Button>
+        <p className="mt-3 text-xs leading-6 text-muted">بعد از ثبت‌نام، پیوند تأیید به ایمیل شما ارسال می‌شود؛ پس از تأیید می‌توانید وارد شوید.</p>
+      </form>
+    </AuthShell>
   );
 }

@@ -6,7 +6,7 @@ import { UniversityMark, Row } from '@/components/ProgramCard';
 import { A, Badge, Card, ErrorBox, htmlToText, Loading, TableWrap, th } from '@/components/ui';
 import { IconGlobe, IconPin } from '@/components/icons';
 import { QUAL_FA, langFa, money, placeFa, termFa, websiteLink, yearsFa } from '@/lib/fa';
-import { finalPrice, hasDiscount, sortedTerms } from '@/lib/programs';
+import { finalPrice, hasDiscount, isOpen, sortedTerms } from '@/lib/programs';
 import { tr, trFaculty } from '@/lib/translations';
 import { useApi } from '@/lib/use-api';
 import type { Obj } from '@/lib/types';
@@ -55,7 +55,7 @@ function ProgramView({ id }: { id: string }) {
                       <td className="p-3" dir="ltr">{hasDiscount(t) ? <s className="text-slate-400">{money(t.standardTuition, cur)}</s> : money(t.standardTuition, cur)}</td>
                       <td className="p-3 font-bold" dir="ltr">{hasDiscount(t) ? money(finalPrice(t), cur) : '—'}</td>
                       <td className="p-3 font-bold text-red-800" dir="ltr">{money(t.cashPaymentAmount, cur) ?? '—'}</td>
-                      <td className="w-40 p-3">{t.availability === 'Available' && <ApplyButton programId={p.program_id} term={t.academicTerm} small label="درخواست برای این ترم" />}</td>
+                      <td className="w-40 p-3">{isOpen(t.availability) && <ApplyButton programId={p.program_id} term={t.academicTerm} small label="درخواست برای این ترم" />}</td>
                     </tr>
                   ))}
                   {terms.length === 0 && <tr><td className="p-4 text-muted" colSpan={6}>اطلاعات شهریه ثبت نشده است.</td></tr>}
@@ -77,7 +77,7 @@ function ProgramView({ id }: { id: string }) {
             </div>
           </Card>
           <Card title="درخواست پذیرش">
-            {terms.some((t) => t.availability === 'Available')
+            {terms.some((t) => isOpen(t.availability))
               ? <p className="text-sm text-muted">برای ثبت درخواست، دکمهٔ «درخواست برای این ترم» را در جدول شهریه بزنید. درخواست شما به‌صورت پیش‌نویس ساخته می‌شود و می‌توانید بعداً کامل کنید.</p>
               : <p className="text-sm text-muted">در حال حاضر هیچ ترمی برای ثبت‌نام باز نیست.</p>}
           </Card>

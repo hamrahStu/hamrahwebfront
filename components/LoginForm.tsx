@@ -1,7 +1,9 @@
 'use client';
 import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { A, Button, Card, ErrorBox, Field, OkBox } from '@/components/ui';
+import { A, Button, ErrorBox, Field, OkBox } from '@/components/ui';
+import { AuthShell, BackToSite, DarkField, PasswordField } from '@/components/AuthShell';
 import { useAuth } from '@/lib/auth';
 import { api } from '@/lib/api';
 import { faMessage } from '@/lib/errors';
@@ -41,24 +43,28 @@ export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
     try { const r = await api<{ message: string }>('/auth/forgot-password', { json: { email }, auth: false }); setInfo(faMessage(r.message)); }
     catch (err) { setError((err as Error).message); }
   }
+  const admin = audience === 'admin';
   return (
-    <div className="mx-auto max-w-md pt-6">
-      <Card title={audience === 'admin' ? 'ورود مدیران' : 'ورود دانشجویان'}>
-        <form onSubmit={submit}>
-          <Field label="ایمیل" type="email" required ltr value={email} onChange={(e) => setEmail(e.target.value)} />
-          <Field label="رمز عبور" type="password" required ltr value={password} onChange={(e) => setPassword(e.target.value)} />
-          <ErrorBox error={error} /><OkBox msg={info} />
-          <div className="flex items-center justify-between gap-3">
-            <Button disabled={busy}>{busy ? 'در حال ورود…' : 'ورود'}</Button>
-            <button type="button" className="text-sm font-semibold text-brand disabled:opacity-40" onClick={forgot} disabled={!email}>رمز عبور را فراموش کرده‌اید؟</button>
-          </div>
-        </form>
-        <p className="mt-5 text-sm text-muted">
-          {audience === 'student'
-            ? <>حساب ندارید؟ <A href="/register">ثبت‌نام</A> · مدیر هستید؟ <A href="/admin/login">ورود مدیران</A></>
-            : <>دانشجو هستید؟ <A href="/login">ورود دانشجویان</A></>}
-        </p>
-      </Card>
-    </div>
+    <AuthShell
+      tone={audience}
+      title={admin ? 'ورود مدیران' : 'ورود دانشجویان'}
+      sub={admin ? 'با حساب مدیریتی خود وارد شوید.' : 'برای ادامهٔ درخواست‌ها وارد حساب خود شوید.'}
+      points={admin
+        ? ['بررسی درخواست‌ها و تغییر وضعیت پرونده‌ها', 'بررسی و تأیید مدارک دانشجویان', 'مدیریت و به‌روزرسانی فهرست برنامه‌ها']
+        : ['جستجو در همهٔ برنامه‌های دانشگاه‌های ترکیه', 'ثبت درخواست در چند مرحلهٔ ساده', 'پیگیری وضعیت پرونده و پیام‌های کارشناسان']}
+      footer={admin
+        ? <div className="flex flex-wrap items-center justify-between gap-2"><span>دانشجو هستید؟ <Link href="/login" className="font-semibold text-rose-300 hover:underline">ورود دانشجویان</Link></span><BackToSite /></div>
+        : <>حساب ندارید؟ <A href="/register">ثبت‌نام</A> · مدیر هستید؟ <A href="/admin/login">ورود مدیران</A></>}
+    >
+      <form onSubmit={submit}>
+        {admin
+          ? <DarkField label="ایمیل" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+          : <Field label="ایمیل" type="email" required ltr autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />}
+        <PasswordField label="رمز عبور" required dark={admin} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <ErrorBox error={error} /><OkBox msg={info} />
+        <Button disabled={busy} className="w-full">{busy ? 'در حال ورود…' : 'ورود'}</Button>
+        <button type="button" className={`mt-4 block w-full text-center text-sm font-semibold disabled:opacity-40 ${admin ? 'text-rose-300' : 'text-brand'}`} onClick={forgot} disabled={!email}>رمز عبور را فراموش کرده‌اید؟</button>
+      </form>
+    </AuthShell>
   );
 }

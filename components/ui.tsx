@@ -101,13 +101,13 @@ const tones: Record<string, string> = {
   draft: 'bg-slate-100 text-slate-600', submitted: 'bg-blue-50 text-blue-700', in_review: 'bg-amber-50 text-amber-700',
   documents_required: 'bg-orange-50 text-orange-700', approved: 'bg-emerald-50 text-emerald-700',
   rejected: 'bg-red-50 text-red-700', completed: 'bg-teal-50 text-teal-700',
-  Available: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200', Closed: 'bg-slate-100 text-slate-600',
+  Available: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200', باز: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200', 'ظرفیت تکمیل': 'bg-orange-50 text-orange-700', Closed: 'bg-slate-100 text-slate-600',
   'Quota Full': 'bg-orange-50 text-orange-700', uploaded: 'bg-blue-50 text-blue-700', accepted: 'bg-emerald-50 text-emerald-700',
   pending: 'bg-amber-50 text-amber-700', applied: 'bg-emerald-50 text-emerald-700',
 };
 export const Badge = ({ value }: { value: string }) => (
   <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${tones[value] ?? 'bg-slate-100 text-slate-600'}`}>
-    {value === 'Available' && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
+    {(value === 'Available' || value === 'باز') && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
     {LABEL_FA[value] ?? value}
   </span>
 );
