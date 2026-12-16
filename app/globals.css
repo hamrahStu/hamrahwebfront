@@ -17,3 +17,14 @@ body {
   min-height: 100vh;
 }
 ::selection { background: rgba(215, 26, 74, 0.18); }
+
+/* Rich text coming from the universities data (cleaned by SafeHtml) */
+.rich p { margin: 0 0 .6rem; }
+.rich ul { list-style: disc; padding-inline-start: 1.4rem; margin: 0 0 .6rem; }
+.rich ol { list-style: decimal; padding-inline-start: 1.4rem; margin: 0 0 .6rem; }
+.rich h3, .rich h4 { font-weight: 800; margin: .8rem 0 .4rem; }
+.rich a { color: var(--color-brand); text-decoration: underline; }
+.rich table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; display: block; overflow-x: auto; }
+.rich th, .rich td { border: 1px solid #e5e7ef; padding: .4rem .6rem; text-align: start; }
+.rich th { background: #f8f9fd; }
+.rich figure { margin: 0; }

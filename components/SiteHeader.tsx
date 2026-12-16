@@ -71,6 +71,7 @@ export function SiteFooter() {
         </div>
         <div><div className={h}>دسترسی سریع</div><div className={col}>
           <Link className="hover:text-brand" href="/programs">برنامه‌های تحصیلی</Link>
+          <Link className="hover:text-brand" href="/universities">دانشگاه‌ها</Link>
           <Link className="hover:text-brand" href="/scholarships">بورسیه‌ها</Link>
           <Link className="hover:text-brand" href="/faq">سوالات متداول</Link>
         </div></div>

@@ -35,6 +35,8 @@ const RULES: [RegExp, string][] = [
   [/Only \.json files/i, 'فقط فایل JSON پذیرفته می‌شود.'],
   [/not valid JSON/i, 'فایل JSON معتبر نیست.'],
   [/Invalid programs file/i, 'فایل برنامه‌ها معتبر نیست.'],
+  [/Invalid universities file/i, 'فایل دانشگاه‌ها معتبر نیست.'],
+  [/University not found/i, 'دانشگاه پیدا نشد.'],
   [/already applied or rejected/i, 'این ایمپورت قبلاً اعمال یا رد شده است.'],
   [/No changes: the database already matches/i, 'تغییری وجود ندارد: پایگاه داده با این فایل یکی است.'],
   [/Nothing to update/i, 'چیزی برای تغییر نیست.'],

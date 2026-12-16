@@ -15,8 +15,9 @@ function AdminShell({ children }: { children: ReactNode }) {
       { href: '/admin', label: 'نمای کلی', icon: IconGrid, exact: true },
       { href: '/admin/applications', label: 'درخواست‌ها', icon: IconFile, badge: overview.data?.applications?.submitted ?? 0 },
       { href: '/admin/students', label: 'دانشجویان', icon: IconUsers },
-      { href: '/admin/import', label: 'ایمپورت برنامه‌ها', icon: IconUpload },
-      { href: '/programs', label: 'کاتالوگ برنامه‌ها', icon: IconCap },
+      { href: '/admin/import', label: 'ایمپورت داده‌ها', icon: IconUpload },
+      { href: '/programs', label: 'برنامه‌ها', icon: IconCap },
+      { href: '/universities', label: 'دانشگاه‌ها', icon: IconCap },
     ]}>{children}</Shell>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Empty, ErrorBox, Loading, Pager, PageHeader } from '@/components/ui';
 import { ProgramCard } from '@/components/ProgramCard';
 import { ProgramFilters } from '@/components/ProgramFilters';
@@ -9,9 +10,12 @@ import type { Obj } from '@/lib/types';
 
 const LIMIT = 10;
 
-export default function ProgramsPage() {
-  const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS); // what the user sees in the form
-  const [applied, setApplied] = useState<Filters>(EMPTY_FILTERS); // what is searched (title text is delayed while typing)
+// /programs?institutionId=6 (the link from a university page) starts with that university chosen.
+function ProgramsInner() {
+  const id = useSearchParams().get('institutionId');
+  const start: Filters = { ...EMPTY_FILTERS, institutionId: id && /^\d+$/.test(id) ? id : '' };
+  const [filters, setFilters] = useState<Filters>(start); // what the user sees in the form
+  const [applied, setApplied] = useState<Filters>(start); // what is searched (title text is delayed while typing)
   const [page, setPage] = useState(1);
 
   useEffect(() => {
@@ -20,7 +24,7 @@ export default function ProgramsPage() {
   }, [filters, applied.q, applied.minTuition, applied.maxTuition]);
 
   const facets = useApi<Obj>('/programs/filters', false);
-  const universities = useApi<Obj[]>('/universities', false);
+  const universities = useApi<Obj[]>('/programs-universities', false);
   const list = useApi<Obj>(`/programs?${toQuery(applied, page, LIMIT)}`, false);
 
   return (
@@ -39,4 +43,9 @@ export default function ProgramsPage() {
       )}
     </>
   );
+}
+
+// Reading the URL needs a Suspense boundary under Cache Components.
+export default function ProgramsPage() {
+  return <Suspense fallback={<Loading />}><ProgramsInner /></Suspense>;
 }
