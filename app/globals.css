@@ -2,21 +2,31 @@
 
 @theme inline {
   --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #d71a4a;
-  --color-brand-dark: #b0123a;
-  --color-brand-soft: #fff1f4;
-  --color-ink: #1c2438;
-  --color-muted: #64708a;
+  /* Colours come from the logo: red #d62738 and navy #062c51 */
+  --color-brand: #d62738;
+  --color-brand-dark: #b01c2c;
+  --color-brand-soft: #fdeef0;
+  --color-navy: #062c51;
+  --color-navy-700: #0b3f74;
+  --color-navy-900: #041a31;
+  --color-ink: #0b2545;
+  --color-muted: #5a6b85;
+  /* The "rose" shades used for borders and soft fills are re-tinted to the navy family */
+  --color-rose-50: #f3f6fb;
+  --color-rose-100: #e6edf7;
+  --color-rose-200: #d5e0f0;
+  --color-rose-300: #f2a3ad;
+  --color-rose-500: #d62738;
 }
 
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
   color: var(--color-ink);
-  background: linear-gradient(135deg, #fff4f7 0%, #f8f9fd 45%, #edf1fb 100%) fixed;
+  background: linear-gradient(135deg, #fff6f7 0%, #f6f8fc 45%, #e8eef8 100%) fixed;
   min-height: 100vh;
 }
-::selection { background: rgba(215, 26, 74, 0.18); }
+::selection { background: rgba(214, 39, 56, 0.18); }
 
 /* Rich text coming from the universities data (cleaned by SafeHtml) */
 .rich p { margin: 0 0 .6rem; }

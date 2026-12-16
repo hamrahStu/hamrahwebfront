@@ -3,6 +3,7 @@ import { useState, useId, type ReactNode, type InputHTMLAttributes } from 'react
 import Link from 'next/link';
 import { input } from './ui';
 import { IconCheck } from './icons';
+import { LogoMark } from './Logo';
 import { SITE } from '@/lib/site';
 
 /** Two-panel sign-in / sign-up layout. `tone="admin"` gives the staff entry a darker, separate look. */
@@ -11,10 +12,10 @@ export function AuthShell({ tone = 'student', title, sub, points, children, foot
 }) {
   const admin = tone === 'admin';
   return (
-    <div className={`mx-auto grid max-w-4xl overflow-hidden rounded-[36px] border shadow-[0_30px_90px_rgba(30,40,80,0.14)] md:grid-cols-2 ${admin ? 'border-slate-700 bg-slate-900' : 'border-rose-200/60 bg-white/85'}`}>
-      <div className={`order-2 p-8 text-white md:order-1 md:p-10 ${admin ? 'bg-gradient-to-br from-slate-800 to-slate-950' : 'bg-gradient-to-br from-brand to-[#8f0f33]'}`}>
+    <div className={`mx-auto grid max-w-4xl overflow-hidden rounded-[36px] border shadow-[0_30px_90px_rgba(30,40,80,0.14)] md:grid-cols-2 ${admin ? 'border-navy-700 bg-navy-900' : 'border-rose-200/60 bg-white/85'}`}>
+      <div className={`order-2 p-8 text-white md:order-1 md:p-10 ${admin ? 'bg-gradient-to-br from-navy-900 to-navy' : 'bg-gradient-to-br from-navy via-navy to-navy-700'}`}>
         <div className="mb-8 flex items-center gap-2">
-          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white/15 text-lg font-extrabold">ه</span>
+          <LogoMark height={44} tile />
           <div><div className="font-extrabold">{SITE.name}</div><div className="text-xs text-white/70">{admin ? 'پنل مدیریت' : SITE.tagline}</div></div>
         </div>
         <h2 className="mb-4 text-2xl font-extrabold leading-9">{admin ? 'ورود ویژهٔ کارشناسان و مدیران' : 'مسیر تحصیل در ترکیه از اینجا شروع می‌شود'}</h2>
@@ -28,7 +29,7 @@ export function AuthShell({ tone = 'student', title, sub, points, children, foot
         <h1 className="mb-1 text-2xl font-extrabold">{title}</h1>
         <p className={`mb-6 text-sm ${admin ? 'text-slate-400' : 'text-muted'}`}>{sub}</p>
         {children}
-        <div className={`mt-6 border-t pt-4 text-sm ${admin ? 'border-slate-700 text-slate-400' : 'border-slate-100 text-muted'}`}>{footer}</div>
+        <div className={`mt-6 border-t pt-4 text-sm ${admin ? 'border-navy-700 text-slate-400' : 'border-slate-100 text-muted'}`}>{footer}</div>
       </div>
     </div>
   );
@@ -42,7 +43,7 @@ export function PasswordField({ label, hint, dark, ...p }: InputHTMLAttributes<H
     <div className="mb-4 text-sm">
       <label htmlFor={id} className={`mb-1.5 block text-xs font-bold ${dark ? 'text-slate-300' : 'text-slate-500'}`}>{label}</label>
       <div className="relative">
-        <input {...p} id={id} type={show ? 'text' : 'password'} dir="ltr" className={`${input} text-right !pl-5 !pr-20 ${dark ? '!border-slate-600 !bg-slate-800 !text-white' : ''}`} />
+        <input {...p} id={id} type={show ? 'text' : 'password'} dir="ltr" className={`${input} text-right !pl-5 !pr-20 ${dark ? '!border-navy-700 !bg-navy !text-white' : ''}`} />
         <button type="button" onClick={() => setShow(!show)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-3 py-1.5 text-xs font-bold text-brand hover:bg-rose-50">{show ? 'پنهان' : 'نمایش'}</button>
       </div>
       {hint && <span className="mt-1 block text-xs text-slate-400">{hint}</span>}
@@ -55,7 +56,7 @@ export function DarkField({ label, ...p }: InputHTMLAttributes<HTMLInputElement>
   return (
     <div className="mb-4 text-sm">
       <label htmlFor={id} className="mb-1.5 block text-xs font-bold text-slate-300">{label}</label>
-      <input {...p} id={id} dir="ltr" className={`${input} text-right !border-slate-600 !bg-slate-800 !text-white`} />
+      <input {...p} id={id} dir="ltr" className={`${input} text-right !border-navy-700 !bg-navy !text-white`} />
     </div>
   );
 }

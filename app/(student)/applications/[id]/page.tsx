@@ -87,7 +87,7 @@ function Wizard({ id }: { id: string }) {
                   const done = i + 1 < current, here = i + 1 === current;
                   return (
                     <li key={s} className="flex-1">
-                      <button onClick={() => setStep(i + 1)} className={`flex w-full min-w-28 items-center gap-2 rounded-full border px-3 py-2 text-xs font-bold transition ${here ? 'border-brand bg-brand text-white shadow-[0_8px_20px_rgba(215,26,74,0.25)]' : done ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-white text-slate-500'}`}>
+                      <button onClick={() => setStep(i + 1)} className={`flex w-full min-w-28 items-center gap-2 rounded-full border px-3 py-2 text-xs font-bold transition ${here ? 'border-brand bg-brand text-white shadow-[0_8px_20px_rgba(214,39,56,0.25)]' : done ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-white text-slate-500'}`}>
                         <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] ${here ? 'bg-white/25' : done ? 'bg-emerald-500 text-white' : 'bg-slate-100'}`}>{done ? <IconCheck className="h-3.5 w-3.5" /> : i + 1}</span>
                         <span className="truncate">{s}</span>
                       </button>

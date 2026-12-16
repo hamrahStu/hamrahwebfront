@@ -6,12 +6,13 @@ import { useAuth } from '@/lib/auth';
 import { NAV, SITE } from '@/lib/site';
 import { btn, btnGhost } from './ui';
 import { IconClose, IconMenu } from './icons';
+import { LogoMark } from './Logo';
 
-export function Logo({ className = '' }: { className?: string }) {
+export function Logo({ className = '', onDark = false }: { className?: string; onDark?: boolean }) {
   return (
-    <Link href="/" className={`flex items-center gap-2 ${className}`}>
-      <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand text-lg font-extrabold text-white shadow-[0_6px_16px_rgba(215,26,74,0.3)]">ه</span>
-      <span className="text-base font-extrabold">{SITE.name}</span>
+    <Link href="/" className={`flex items-center gap-2.5 ${className}`}>
+      <LogoMark height={42} tile={onDark} priority />
+      <span className={`text-base font-extrabold ${onDark ? 'text-white' : 'text-navy'}`}>{SITE.name}</span>
     </Link>
   );
 }
@@ -60,36 +61,36 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const c = SITE.contact;
-  const col = 'flex flex-col gap-2 text-sm text-slate-600';
-  const h = 'mb-3 text-sm font-extrabold text-ink';
+  const col = 'flex flex-col gap-2 text-sm text-white/75 [&_a]:transition [&_a:hover]:text-white';
+  const h = 'mb-3 text-sm font-extrabold text-white';
   return (
-    <footer className="mt-16 border-t border-rose-100/70 bg-white/70">
+    <footer className="mt-16 bg-navy text-white/80">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-4">
         <div className="md:col-span-1">
-          <Logo />
-          <p className="mt-3 text-sm leading-7 text-muted">{SITE.tagline}. جستجوی برنامه، ثبت درخواست و پیگیری پرونده در یک‌جا.</p>
+          <Logo onDark />
+          <p className="mt-3 text-sm leading-7 text-white/70">{SITE.tagline}. جستجوی برنامه، ثبت درخواست و پیگیری پرونده در یک‌جا.</p>
         </div>
         <div><div className={h}>دسترسی سریع</div><div className={col}>
-          <Link className="hover:text-brand" href="/programs">برنامه‌های تحصیلی</Link>
-          <Link className="hover:text-brand" href="/universities">دانشگاه‌ها</Link>
-          <Link className="hover:text-brand" href="/scholarships">بورسیه‌ها</Link>
-          <Link className="hover:text-brand" href="/faq">سوالات متداول</Link>
+          <Link href="/programs">برنامه‌های تحصیلی</Link>
+          <Link href="/universities">دانشگاه‌ها</Link>
+          <Link href="/scholarships">بورسیه‌ها</Link>
+          <Link href="/faq">سوالات متداول</Link>
         </div></div>
         <div><div className={h}>همراه وب</div><div className={col}>
-          <Link className="hover:text-brand" href="/about">درباره ما</Link>
-          <Link className="hover:text-brand" href="/contact">تماس با ما</Link>
-          <Link className="hover:text-brand" href="/register">ثبت‌نام دانشجو</Link>
-          <Link className="hover:text-brand" href="/admin/login">ورود مدیران</Link>
+          <Link href="/about">درباره ما</Link>
+          <Link href="/contact">تماس با ما</Link>
+          <Link href="/register">ثبت‌نام دانشجو</Link>
+          <Link href="/admin/login">ورود مدیران</Link>
         </div></div>
         <div><div className={h}>ارتباط با ما</div><div className={col}>
-          {c.email && <a className="hover:text-brand" dir="ltr" href={`mailto:${c.email}`}>{c.email}</a>}
-          {c.phone && <a className="hover:text-brand" dir="ltr" href={`tel:${c.phone}`}>{c.phone}</a>}
-          {c.telegram && <a className="hover:text-brand" dir="ltr" href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer">Telegram: @{c.telegram}</a>}
-          {c.instagram && <a className="hover:text-brand" dir="ltr" href={`https://instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer">Instagram: @{c.instagram}</a>}
-          {!c.email && !c.phone && !c.telegram && !c.instagram && <Link className="hover:text-brand" href="/contact">صفحهٔ تماس</Link>}
+          {c.email && <a dir="ltr" href={`mailto:${c.email}`}>{c.email}</a>}
+          {c.phone && <a dir="ltr" href={`tel:${c.phone}`}>{c.phone}</a>}
+          {c.telegram && <a dir="ltr" href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer">Telegram: @{c.telegram}</a>}
+          {c.instagram && <a dir="ltr" href={`https://instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer">Instagram: @{c.instagram}</a>}
+          {!c.email && !c.phone && !c.telegram && !c.instagram && <Link href="/contact">صفحهٔ تماس</Link>}
         </div></div>
       </div>
-      <div className="border-t border-rose-100/70 py-4 text-center text-xs text-muted">© {SITE.name} — همهٔ حقوق محفوظ است</div>
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">© {SITE.name} — همهٔ حقوق محفوظ است</div>
     </footer>
   );
 }

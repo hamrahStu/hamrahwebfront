@@ -36,7 +36,7 @@ export function ProgramCard({ p }: { p: Obj }) {
   const cash = term && money(term.cashPaymentAmount, cur);
 
   return (
-    <article className="mb-5 overflow-hidden rounded-[32px] border border-rose-300/50 bg-white/85 shadow-[0_12px_44px_rgba(30,40,80,0.07)] backdrop-blur transition hover:shadow-[0_16px_54px_rgba(215,26,74,0.12)]">
+    <article className="mb-5 overflow-hidden rounded-[32px] border border-rose-300/50 bg-white/85 shadow-[0_12px_44px_rgba(30,40,80,0.07)] backdrop-blur transition hover:shadow-[0_16px_54px_rgba(214,39,56,0.12)]">
       <div className="grid gap-6 p-6 lg:grid-cols-[1.1fr_0.9fr_1.2fr] lg:gap-0 lg:p-8">
         {/* program */}
         <div className="flex flex-col gap-3 lg:pe-8">
