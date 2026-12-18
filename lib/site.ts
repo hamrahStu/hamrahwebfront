@@ -4,12 +4,22 @@ export const SITE = {
   name: 'همراه دانشجو',
   tagline: 'راهنمای تحصیل دانشجویان ایرانی در ترکیه',
   contact: {
-    email: '',
-    phone: '',
-    whatsapp: '',   // international number, digits only, e.g. 905xxxxxxxxx
+    // Placeholder: replace with the real address when the domain and mail service exist.
+    email: 'info@example.com',
+    phone: '+90 541 860 1000',
+    // The three office lines (calls inside Turkey). tel = international form for the call link.
+    phones: [
+      { display: '0541 860 1000', tel: '+905418601000' },
+      { display: '0541 860 8000', tel: '+905418608000' },
+      { display: '0541 860 2000', tel: '+905418602000' },
+    ],
+    whatsapp: '905418601000',   // international number, digits only: used for the free-consultation chat
     telegram: '',   // username without @
     instagram: '',  // username without @
-    address: '',
+    address: 'ترکیه، استانبول، بیلیکدوزو',
+    coordinates: `41°00'39.8"N 28°39'19.2"E`,
+    mapEmbed: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d376.3312377343527!2d28.65506302921349!3d41.01103540000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDHCsDAwJzM5LjgiTiAyOMKwMzknMTkuMiJF!5e0!3m2!1sen!2sus!4v1797599231941!5m2!1sen!2sus',
+    mapLink: 'https://www.google.com/maps?q=41.011035,28.655063',
     hours: '',
   },
 };
@@ -25,3 +35,7 @@ export const NAV = [
   { href: '/about', label: 'درباره ما' },
   { href: '/contact', label: 'تماس با ما' },
 ];
+
+/** Opens a WhatsApp chat with the office, with the first message already typed. */
+export const whatsappLink = (text = 'سلام، برای مشاوره رایگان پیام می‌دهم.', number = SITE.contact.whatsapp) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(text)}`;

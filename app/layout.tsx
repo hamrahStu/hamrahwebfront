@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import { AuthProvider } from "@/lib/auth";
+import { Suspense } from "react";
 import { DebugPanel } from "@/components/DebugPanel";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import "./globals.css";
 
 const vazir = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-vazir", display: "swap" });
@@ -18,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AuthProvider>
           {children}
           <DebugPanel />
+          <Suspense fallback={null}><WhatsAppFloat /></Suspense>
         </AuthProvider>
       </body>
     </html>

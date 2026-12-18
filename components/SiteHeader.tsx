@@ -29,7 +29,7 @@ export function SiteHeader() {
   ));
   const agent = (
     <a href={AGENT_LOGIN_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}
-      className="inline-flex h-11 items-center rounded-full border border-navy/20 bg-navy px-5 text-sm font-bold text-white transition hover:bg-navy-700">ورود نمایندگان</a>
+      className="inline-flex h-11 items-center rounded-full border border-navy/20 bg-navy px-5 text-sm font-bold text-white transition hover:bg-navy-700">ورود ایجنت</a>
   );
   const account = loading ? <>{agent}</> : user ? (
     <>
@@ -90,7 +90,7 @@ export function SiteFooter() {
         </div></div>
         <div><div className={h}>ارتباط با ما</div><div className={col}>
           {c.email && <a dir="ltr" href={`mailto:${c.email}`}>{c.email}</a>}
-          {c.phone && <a dir="ltr" href={`tel:${c.phone}`}>{c.phone}</a>}
+          {c.phone && <a dir="ltr" href={`tel:${c.phones[0].tel}`}>{c.phone}</a>}
           {c.telegram && <a dir="ltr" href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer">Telegram: @{c.telegram}</a>}
           {c.instagram && <a dir="ltr" href={`https://instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer">Instagram: @{c.instagram}</a>}
           {!c.email && !c.phone && !c.telegram && !c.instagram && <Link href="/contact">صفحهٔ تماس</Link>}
