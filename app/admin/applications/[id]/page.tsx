@@ -11,8 +11,8 @@ import type { Obj } from '@/lib/types';
 
 // Same table as the backend (src/common/application-status.ts); the backend enforces it.
 const NEXT: Record<string, string[]> = {
-  submitted: ['in_review', 'documents_required', 'rejected'], in_review: ['documents_required', 'approved', 'rejected'],
-  documents_required: ['in_review', 'rejected'], approved: ['completed', 'in_review'], rejected: ['in_review'], completed: [],
+  submitted: ['in_review', 'documents_required', 'approved', 'rejected'], in_review: ['documents_required', 'approved', 'rejected'],
+  documents_required: ['in_review', 'approved', 'rejected'], approved: ['completed', 'in_review'], rejected: ['in_review', 'approved'], completed: [],
 };
 
 function Detail({ id }: { id: string }) {

@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { A, Badge, btn, Card, Empty, ErrorBox, Loading, PageHeader, Stat } from '@/components/ui';
+import { ContactConsultant } from '@/components/ContactConsultant';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { fmtDateTime, termFa } from '@/lib/fa';
@@ -32,6 +33,19 @@ export default function Dashboard() {
               <div className="mt-1 text-sm text-white/80" dir="auto">{tr('title', next.programs?.title) || `برنامه ${next.program_id}`}</div>
             </div>
             <Link href={`/applications/${next.id}`} className="inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-bold text-brand transition hover:bg-rose-50">{todo ? 'بارگذاری مدرک' : 'ادامهٔ درخواست'}</Link>
+          </div>
+        );
+      })()}
+      {(() => {
+        const sent = list.find((a) => a.status !== 'draft');
+        if (!sent) return null;
+        return (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[28px] border border-navy/10 bg-white/80 p-5 shadow-sm md:p-6">
+            <div>
+              <div className="text-lg font-extrabold text-navy">درخواستتان ثبت شد</div>
+              <div className="mt-1 text-sm text-muted">برای پیگیری یا هر سؤالی، مستقیم با مشاور خود صحبت کنید.</div>
+            </div>
+            <ContactConsultant compact program={tr('title', sent.programs?.title)} />
           </div>
         );
       })()}

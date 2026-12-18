@@ -7,6 +7,7 @@ import { IconCheck } from '@/components/icons';
 import { api } from '@/lib/api';
 import { DEGREE_OPTIONS, DOC_TYPE_FA, FIELD_FA, GENDER_OPTIONS, QUAL_FA, detailValue, fmtDateTime, termFa } from '@/lib/fa';
 import { openTermNames } from '@/lib/programs';
+import { ContactConsultant } from '@/components/ContactConsultant';
 import { tr } from '@/lib/translations';
 import { useApi } from '@/lib/use-api';
 import type { Obj } from '@/lib/types';
@@ -176,6 +177,7 @@ function Wizard({ id }: { id: string }) {
             </dl>
             <p className="mt-4 text-xs leading-6 text-muted">اطلاعات در هر مرحله ذخیره می‌شود؛ هر وقت خواستید می‌توانید برگردید و ادامه دهید.</p>
           </Card>
+          {!isDraft && <ContactConsultant program={tr('title', program.title)} />}
         </aside>
       </div>
     </>
