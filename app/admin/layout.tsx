@@ -16,6 +16,7 @@ function AdminShell({ children }: { children: ReactNode }) {
       { href: '/admin/applications', label: 'درخواست‌ها', icon: IconFile, badge: overview.data?.applications?.submitted ?? 0 },
       { href: '/admin/students', label: 'دانشجویان', icon: IconUsers },
       { href: '/admin/import', label: 'ایمپورت داده‌ها', icon: IconUpload },
+      { href: '/admin/logos', label: 'لوگوی دانشگاه‌ها', icon: IconCap },
       { href: '/programs', label: 'برنامه‌ها', icon: IconCap },
       { href: '/universities', label: 'دانشگاه‌ها', icon: IconCap },
     ]}>{children}</Shell>

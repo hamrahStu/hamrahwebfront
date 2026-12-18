@@ -7,13 +7,29 @@ import { IconGlobe, IconPin } from './icons';
 import { QUAL_FA, langFa, money, placeFa, termFa, websiteLink, yearsFa } from '@/lib/fa';
 import { finalPrice, hasDiscount, openTermNames, sortedTerms } from '@/lib/programs';
 import { tr, trFaculty } from '@/lib/translations';
+import { API_URL } from '@/lib/api';
 import type { Obj } from '@/lib/types';
 
 const PALETTE = ['from-rose-500 to-red-600', 'from-sky-500 to-blue-600', 'from-emerald-500 to-teal-600', 'from-amber-500 to-orange-600', 'from-violet-500 to-purple-600', 'from-slate-600 to-slate-800'];
 
-/** Until real logos exist: the university's initials on a colour chosen from its id. */
-export function UniversityMark({ name, id, size = 'h-20 w-20' }: { name: string | null; id: number | null; size?: string }) {
+/** The university's logo (served by the backend). If it has none, or fails to load, the initials are shown instead. */
+export function UniversityMark({ name, id, size = 'h-20 w-20', logoV }: { name: string | null; id: number | null; size?: string; logoV?: number | null }) {
+  const [failed, setFailed] = useState(false);
   const initials = (name ?? '?').split(/\s+/).filter((w) => /^[A-Za-z]/.test(w) && w.length > 2).slice(0, 2).map((w) => w[0]).join('') || '?';
+  if (id && !failed) {
+    return (
+      <div className={`block ${size} overflow-hidden rounded-2xl border border-slate-200 bg-white p-2`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- served by our own API, already sized */}
+        <img
+          src={`${API_URL}/universities/${id}/logo${logoV ? `?v=${logoV}` : ''}`}
+          alt={name ?? ''}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-contain"
+        />
+      </div>
+    );
+  }
   return (
     <div className={`grid ${size} place-items-center rounded-3xl bg-gradient-to-br ${PALETTE[(id ?? 0) % PALETTE.length]} text-2xl font-extrabold text-white shadow-lg`} dir="ltr">{initials}</div>
   );
@@ -63,7 +79,7 @@ export function ProgramCard({ p }: { p: Obj }) {
 
         {/* university */}
         <div className="flex flex-col items-center justify-center gap-2 border-y border-slate-100 py-6 text-center lg:border-x lg:border-y-0 lg:px-6 lg:py-0">
-          <UniversityMark name={p.institution} id={p.institution_id} />
+          <UniversityMark name={p.institution} id={p.institution_id} size="h-24 w-36" />
           <div className="text-sm font-extrabold tracking-wide" dir="ltr">{p.institution}</div>
           {site && (
             <a href={site.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-bold text-brand hover:underline" dir="ltr">

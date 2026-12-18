@@ -54,7 +54,7 @@ export default function UniversitiesPage() {
                 return (
                   <article key={u.univ_key} className="flex flex-col rounded-[28px] border border-rose-200/60 bg-white/85 p-5 shadow-[0_10px_40px_rgba(30,40,80,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_50px_rgba(214,39,56,0.12)]">
                     <div className="flex items-center gap-4">
-                      <UniversityMark name={u.institution_name} id={u.univ_key} size="h-16 w-16 shrink-0" />
+                      <UniversityMark name={u.institution_name} id={u.has_logo ? u.univ_key : null} logoV={u.logo_v} size="h-20 w-28 shrink-0" />
                       <div className="min-w-0">
                         <h2 className="text-sm font-extrabold leading-6 tracking-wide" dir="ltr">{u.institution_name}</h2>
                         {u.name_fa && <div className="truncate text-xs text-muted">{u.name_fa}</div>}
