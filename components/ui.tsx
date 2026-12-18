@@ -119,14 +119,37 @@ export const Stat = ({ label, value, tone }: { label: string; value: ReactNode; 
   </div>
 );
 
+/** Page numbers with "…" gaps: 1 … 4 5 [6] 7 8 … 104, plus previous / next. */
+function pageList(page: number, pages: number): (number | '…')[] {
+  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+  const keep = new Set([1, pages, page - 1, page, page + 1]);
+  if (page <= 3) [2, 3, 4].forEach((n) => keep.add(n));
+  if (page >= pages - 2) [pages - 1, pages - 2, pages - 3].forEach((n) => keep.add(n));
+  const nums = [...keep].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  return nums.flatMap((n, i) => (i > 0 && n - nums[i - 1] > 1 ? ['…' as const, n] : [n]));
+}
+
 export function Pager({ page, limit, total, onPage }: { page: number; limit: number; total: number; onPage(p: number): void }) {
   const pages = Math.max(1, Math.ceil(total / limit));
+  if (total === 0) return null;
+  const from = (page - 1) * limit + 1, to = Math.min(total, page * limit);
+  const nav = 'inline-flex h-11 items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 text-sm font-bold text-ink shadow-sm transition hover:border-brand/40 hover:text-brand disabled:pointer-events-none disabled:opacity-40';
   return (
-    <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm">
-      <Button ghost small disabled={page <= 1} onClick={() => onPage(page - 1)}>قبلی</Button>
-      <span className="text-muted">صفحه {page} از {pages} · {total.toLocaleString('en-US')} نتیجه</span>
-      <Button ghost small disabled={page >= pages} onClick={() => onPage(page + 1)}>بعدی</Button>
-    </div>
+    <nav aria-label="صفحه‌بندی" className="mt-8 flex flex-col items-center gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" className={nav} disabled={page <= 1} onClick={() => onPage(page - 1)}>→ قبلی</button>
+        {pageList(page, pages).map((n, i) => n === '…'
+          ? <span key={`gap${i}`} aria-hidden className="px-1 text-lg font-bold tracking-widest text-slate-400">…</span>
+          : (
+            <button key={n} type="button" onClick={() => onPage(n)} aria-current={n === page ? 'page' : undefined}
+              className={`grid h-11 min-w-11 place-items-center rounded-2xl border px-3 text-sm font-extrabold transition ${n === page
+                ? 'border-transparent bg-gradient-to-br from-brand to-brand-dark text-white shadow-[0_8px_20px_rgba(214,39,56,0.35)]'
+                : 'border-slate-200 bg-white text-ink shadow-sm hover:border-brand/40 hover:text-brand'}`}>{n.toLocaleString('en-US')}</button>
+          ))}
+        <button type="button" className={nav} disabled={page >= pages} onClick={() => onPage(page + 1)}>بعدی ←</button>
+      </div>
+      <p className="text-xs text-muted">{from.toLocaleString('en-US')} تا {to.toLocaleString('en-US')} از {total.toLocaleString('en-US')} نتیجه</p>
+    </nav>
   );
 }
 

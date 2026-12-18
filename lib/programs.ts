@@ -19,22 +19,33 @@ export const openTermNames = (pricing: Obj[] | null | undefined): string[] =>
 export const finalPrice = (t: Obj) => (Number(t.discountedTuition) > 0 ? Number(t.discountedTuition) : Number(t.standardTuition));
 export const hasDiscount = (t: Obj) => Number(t.discountedTuition) > 0 && Number(t.discountedTuition) < Number(t.standardTuition);
 
+/** Every filter holds a LIST of chosen values (empty = no filter), except the two price boxes. */
 export type Filters = {
-  q: string; institutionId: string; faculty: string; qualification: string; language: string;
-  country: string; city: string; studyPeriod: string; currency: string;
-  term: string; availability: string; minTuition: string; maxTuition: string;
+  q: string[]; institutionId: string[]; faculty: string[]; qualification: string[]; language: string[];
+  country: string[]; city: string[]; studyPeriod: string[]; currency: string[];
+  term: string[]; availability: string[]; minTuition: string; maxTuition: string;
 };
 export const EMPTY_FILTERS: Filters = {
-  q: '', institutionId: '', faculty: '', qualification: '', language: '', country: '', city: '', studyPeriod: '', currency: '',
-  term: '', availability: '', minTuition: '', maxTuition: '',
+  q: [], institutionId: [], faculty: [], qualification: [], language: [], country: [], city: [], studyPeriod: [], currency: [],
+  term: [], availability: [], minTuition: '', maxTuition: '',
 };
 
-/** The language box mixes "g:English" (includes it) and "e:30% English" (exactly this value). */
+/** Number of filters in use (a filter with several chosen values counts once). */
+export const activeCount = (f: Filters) => Object.values(f).filter((v) => (Array.isArray(v) ? v.length > 0 : !!v)).length;
+
+/**
+ * The program-name box mixes picked names ("p:Computer Engineering") and typed words ("text:comp"); a picked name must match exactly (sent as "=Name"), typed words mean "contains". The language box mixes "g:English" (includes it) and "e:30% English" (exactly this value).
+ */
 export function toQuery(f: Filters, page: number, limit: number) {
   const qs = new URLSearchParams({ page: String(page), limit: String(limit) });
-  const { language, ...rest } = f;
-  Object.entries(rest).forEach(([k, v]) => v && qs.set(k, v));
-  if (language.startsWith('g:')) qs.set('languageGroup', language.slice(2));
-  else if (language.startsWith('e:')) qs.set('language', language.slice(2));
+  const add = (k: string, vs: string[]) => vs.forEach((v) => qs.append(k, v));
+  add('q', f.q.map((v) => (v.startsWith('p:') ? `=${v.slice(2)}` : v.replace(/^text:=*/, ''))));
+  add('institutionId', f.institutionId); add('faculty', f.faculty); add('qualification', f.qualification);
+  add('country', f.country); add('city', f.city); add('studyPeriod', f.studyPeriod); add('currency', f.currency);
+  add('term', f.term); add('availability', f.availability);
+  add('languageGroup', f.language.filter((v) => v.startsWith('g:')).map((v) => v.slice(2)));
+  add('language', f.language.filter((v) => v.startsWith('e:')).map((v) => v.slice(2)));
+  if (f.minTuition) qs.set('minTuition', f.minTuition);
+  if (f.maxTuition) qs.set('maxTuition', f.maxTuition);
   return qs;
 }

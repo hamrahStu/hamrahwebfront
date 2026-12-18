@@ -8,35 +8,40 @@ import { EMPTY_FILTERS, toQuery, type Filters } from '@/lib/programs';
 import { useApi } from '@/lib/use-api';
 import type { Obj } from '@/lib/types';
 
-const LIMIT = 10;
+const LIMIT = 50;
 
 // /programs?institutionId=6 (the link from a university page) starts with that university chosen.
 function ProgramsInner() {
   const id = useSearchParams().get('institutionId');
-  const start: Filters = { ...EMPTY_FILTERS, institutionId: id && /^\d+$/.test(id) ? id : '' };
+  const start: Filters = { ...EMPTY_FILTERS, institutionId: id && /^\d+$/.test(id) ? [id] : [] };
   const [filters, setFilters] = useState<Filters>(start); // what the user sees in the form
   const [applied, setApplied] = useState<Filters>(start); // what is searched (title text is delayed while typing)
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    const t = setTimeout(() => { setApplied(filters); setPage(1); }, filters.q !== applied.q || filters.minTuition !== applied.minTuition || filters.maxTuition !== applied.maxTuition ? 450 : 0);
+    // the price boxes wait a moment while typing; the list boxes apply at once
+    const t = setTimeout(() => { setApplied(filters); setPage(1); }, filters.minTuition !== applied.minTuition || filters.maxTuition !== applied.maxTuition ? 450 : 0);
     return () => clearTimeout(t);
-  }, [filters, applied.q, applied.minTuition, applied.maxTuition]);
+  }, [filters, applied.minTuition, applied.maxTuition]);
 
   const facets = useApi<Obj>('/programs/filters', false);
-  const universities = useApi<Obj[]>('/programs-universities', false);
+  const unis = useApi<Obj[]>('/programs-universities', false);
+  const english = useApi<Obj>('/universities?limit=100', false); // English names, so "beykent" finds the Persian-named university too
+  const universities = unis.data?.map((u) => ({ ...u, en: english.data?.data.find((x: Obj) => x.univ_key === u.institutionId)?.institution_name }));
+  // Smart filters: per box, how many programs each value gives with the OTHER boxes applied.
+  const live = useApi<Obj>(`/programs/facets?${toQuery(applied, 1, 1)}`, false, true);
   const list = useApi<Obj>(`/programs?${toQuery(applied, page, LIMIT)}`, false);
 
   return (
     <>
-      <PageHeader title="برنامه‌های تحصیلی" sub="بر اساس دانشگاه، رشته، مقطع و زبان جستجو کنید و برای ترم باز، همین‌جا درخواست بدهید." />
-      <ProgramFilters value={filters} onChange={setFilters} facets={facets.data} universities={universities.data} />
+      <PageHeader title="رشته‌ها" sub="در هر فیلتر می‌توانید چند مورد را انتخاب کنید یا تایپ کنید تا پیدا شود. برای ترم باز، همین‌جا درخواست بدهید." />
+      <ProgramFilters value={filters} onChange={setFilters} facets={facets.data} live={live.data} universities={universities} />
       <ErrorBox error={list.error} />
       {list.loading && !list.data && <Loading />}
       {list.data && (
         <>
-          <p className="mb-4 text-sm font-semibold text-muted">{list.data.total.toLocaleString('en-US')} برنامه پیدا شد</p>
-          {list.data.data.length === 0 ? <Empty>برنامه‌ای با این فیلترها پیدا نشد. فیلترها را کمتر کنید.</Empty>
+          <p className="mb-4 text-sm font-semibold text-muted">{list.data.total.toLocaleString('en-US')} رشته پیدا شد</p>
+          {list.data.data.length === 0 ? <Empty>رشته‌ای با این فیلترها پیدا نشد. فیلترها را کمتر کنید.</Empty>
             : list.data.data.map((p: Obj) => <ProgramCard key={p.program_id} p={p} />)}
           <Pager page={page} limit={LIMIT} total={list.data.total} onPage={(n) => { setPage(n); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
         </>

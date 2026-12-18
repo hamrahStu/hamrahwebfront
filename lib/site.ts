@@ -16,7 +16,7 @@ export const SITE = {
 
 export const NAV = [
   { href: '/', label: 'خانه' },
-  { href: '/programs', label: 'برنامه‌های تحصیلی' },
+  { href: '/programs', label: 'رشته‌ها' },
   { href: '/universities', label: 'دانشگاه‌ها' },
   { href: '/scholarships', label: 'بورسیه‌ها' },
   { href: '/faq', label: 'سوالات متداول' },
