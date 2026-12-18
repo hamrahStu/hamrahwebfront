@@ -7,7 +7,7 @@ import "./globals.css";
 const vazir = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-vazir", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "همراه وب | تحصیل در ترکیه",
+  title: "همراه دانشجو | تحصیل در ترکیه",
   description: "جستجوی برنامه‌های دانشگاهی و ثبت درخواست پذیرش",
 };
 

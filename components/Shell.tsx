@@ -35,7 +35,7 @@ export function Shell({ title, items, children }: { title: string; items: NavIte
     <div className="flex h-full flex-col gap-4 p-4">
       <Link href="/" className="flex items-center gap-2 px-2 pt-1">
         <LogoMark height={40} />
-        <span><span className="block text-sm font-extrabold leading-tight text-navy">همراه وب</span><span className="block text-xs text-muted">{title}</span></span>
+        <span><span className="block text-sm font-extrabold leading-tight text-navy">همراه دانشجو</span><span className="block text-xs text-muted">{title}</span></span>
       </Link>
       {nav}
       <div className="rounded-2xl bg-slate-50 p-3 text-xs">
@@ -53,7 +53,7 @@ export function Shell({ title, items, children }: { title: string; items: NavIte
       <aside className="sticky top-5 hidden h-[calc(100vh-2.5rem)] w-64 shrink-0 rounded-[28px] border border-rose-200/60 bg-white/85 shadow-[0_10px_40px_rgba(30,40,80,0.06)] backdrop-blur md:block">{side}</aside>
       <div className="min-w-0 flex-1">
         <div className="mb-4 flex items-center justify-between rounded-3xl border border-rose-200/60 bg-white/85 px-4 py-3 md:hidden">
-          <span className="text-sm font-extrabold">همراه وب · {title}</span>
+          <span className="text-sm font-extrabold">همراه دانشجو · {title}</span>
           <button aria-label="منو" onClick={() => setOpen(true)}><IconMenu /></button>
         </div>
         {open && (

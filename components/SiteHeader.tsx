@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
-import { NAV, SITE } from '@/lib/site';
+import { AGENT_LOGIN_URL, NAV, SITE } from '@/lib/site';
 import { btn, btnGhost } from './ui';
 import { IconClose, IconMenu } from './icons';
 import { LogoMark } from './Logo';
@@ -27,13 +27,19 @@ export function SiteHeader() {
     <Link key={n.href} href={n.href} onClick={() => setOpen(false)}
       className={`rounded-full px-4 py-2 text-sm font-semibold transition ${active(n.href) ? 'bg-rose-50 text-brand' : 'text-slate-600 hover:text-brand'}`}>{n.label}</Link>
   ));
-  const account = loading ? null : user ? (
+  const agent = (
+    <a href={AGENT_LOGIN_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}
+      className="inline-flex h-11 items-center rounded-full border border-navy/20 bg-navy px-5 text-sm font-bold text-white transition hover:bg-navy-700">ورود نمایندگان</a>
+  );
+  const account = loading ? <>{agent}</> : user ? (
     <>
+      {agent}
       <Link href={user.role === 'admin' ? '/admin' : '/dashboard'} className={btn} onClick={() => setOpen(false)}>{user.role === 'admin' ? 'پنل مدیریت' : 'پنل من'}</Link>
       <button className={btnGhost} onClick={async () => { setOpen(false); await logout(); router.push('/'); }}>خروج</button>
     </>
   ) : (
     <>
+      {agent}
       <Link href="/login" className={btnGhost} onClick={() => setOpen(false)}>ورود</Link>
       <Link href="/register" className={btn} onClick={() => setOpen(false)}>ثبت‌نام</Link>
     </>
@@ -76,7 +82,7 @@ export function SiteFooter() {
           <Link href="/scholarships">بورسیه‌ها</Link>
           <Link href="/faq">سوالات متداول</Link>
         </div></div>
-        <div><div className={h}>همراه وب</div><div className={col}>
+        <div><div className={h}>همراه دانشجو</div><div className={col}>
           <Link href="/about">درباره ما</Link>
           <Link href="/contact">تماس با ما</Link>
           <Link href="/register">ثبت‌نام دانشجو</Link>
