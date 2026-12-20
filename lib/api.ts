@@ -14,8 +14,8 @@ const isBrowser = () => typeof window !== 'undefined';
 export const tokens = {
   get access() { return isBrowser() ? localStorage.getItem(ACCESS) : null; },
   get refresh() { return isBrowser() ? localStorage.getItem(REFRESH) : null; },
-  set(access: string, refresh: string) { localStorage.setItem(ACCESS, access); localStorage.setItem(REFRESH, refresh); },
-  clear() { localStorage.removeItem(ACCESS); localStorage.removeItem(REFRESH); },
+  set(access: string, refresh: string) { localStorage.setItem(ACCESS, access); localStorage.setItem(REFRESH, refresh); clearApiCache(); },
+  clear() { localStorage.removeItem(ACCESS); localStorage.removeItem(REFRESH); clearApiCache(); },
 };
 
 export class ApiError extends Error {
@@ -54,7 +54,36 @@ async function tryRefresh(): Promise<boolean> {
 
 interface Options { method?: string; json?: unknown; form?: FormData; auth?: boolean }
 
-export async function api<T = Obj>(path: string, opts: Options = {}, retried = false): Promise<T> {
+// ---- speed: share identical GET requests and keep their answers for a minute ----
+// Two parts of a page asking for the same thing (e.g. the sidebar and the page both want the notifications)
+// make ONE request. A visited page shows its last answer at once while a fresh one loads. Any change
+// (POST/PUT/PATCH/DELETE), login or logout empties the cache, so nothing stale survives an action.
+const FRESH_MS = 60_000;
+const answers = new Map<string, { at: number; data: unknown }>();
+const running = new Map<string, Promise<unknown>>();
+const cacheKey = (path: string, auth = true) => `${auth === false ? '' : (tokens.access ?? '')}|${path}`;
+export const clearApiCache = () => { answers.clear(); };
+/** The last answer for a GET path, if it is under a minute old (used to paint a page instantly). */
+export function peekApi<T>(path: string, auth = true): T | undefined {
+  const hit = answers.get(cacheKey(path, auth));
+  return hit && Date.now() - hit.at < FRESH_MS ? (hit.data as T) : undefined;
+}
+
+export function api<T = Obj>(path: string, opts: Options = {}): Promise<T> {
+  const method = opts.method ?? (opts.json || opts.form ? 'POST' : 'GET');
+  if (method !== 'GET') return request<T>(path, opts).finally(clearApiCache);
+  const key = cacheKey(path, opts.auth);
+  const same = running.get(key);
+  if (same) return same as Promise<T>;
+  const p = request<T>(path, opts).then((data) => {
+    answers.set(key, { at: Date.now(), data });
+    return data;
+  }).finally(() => running.delete(key));
+  running.set(key, p);
+  return p;
+}
+
+async function request<T = Obj>(path: string, opts: Options = {}, retried = false): Promise<T> {
   const method = opts.method ?? (opts.json || opts.form ? 'POST' : 'GET');
   const headers: Record<string, string> = {};
   if (opts.json !== undefined) headers['content-type'] = 'application/json';
@@ -72,7 +101,7 @@ export async function api<T = Obj>(path: string, opts: Options = {}, retried = f
   }
   const text = await res.text();
   recordCall({ method, path, status: res.status, ms: Math.round(performance.now() - started), body: text });
-  if (res.status === 401 && token && !retried && (await tryRefresh())) return api<T>(path, opts, true);
+  if (res.status === 401 && token && !retried && (await tryRefresh())) return request<T>(path, opts, true);
   const body = text ? (() => { try { return JSON.parse(text) as Obj; } catch { return null; } })() : null;
   if (!res.ok) {
     if (res.status === 401 && token) { tokens.clear(); window.dispatchEvent(new Event('hw:logout')); }

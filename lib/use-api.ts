@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { api } from './api';
+import { api, peekApi } from './api';
 
 interface Result<T> { key: string; data?: T; error?: string }
 
@@ -21,5 +21,9 @@ export function useApi<T>(path: string | null, auth = true, keepPrevious = false
 
   const current = result?.key === key ? result : null;
   const reload = useCallback(() => setTick((t) => t + 1), []);
-  return { data: current?.data ?? (keepPrevious ? result?.data : undefined), error: current?.error, loading: path !== null && !current, reload };
+  // While the fresh answer loads, show the best thing we already have: the last answer of this page
+  // (kept under a minute by the api helper) or, with keepPrevious, the previous query's answer.
+  const data = current?.data ?? (path !== null && tick === 0 ? peekApi<T>(path, auth) : undefined) ?? (keepPrevious ? result?.data : undefined);
+  const refreshing = path !== null && !current;
+  return { data, error: current?.error, loading: refreshing && data === undefined, refreshing, reload };
 }

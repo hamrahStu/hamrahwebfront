@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { Empty, ErrorBox, Loading, Pager, PageHeader } from '@/components/ui';
 import { ProgramCard } from '@/components/ProgramCard';
 import { ProgramFilters } from '@/components/ProgramFilters';
-import { EMPTY_FILTERS, toQuery, type Filters } from '@/lib/programs';
+import { EMPTY_FILTERS, activeCount, toQuery, type Filters } from '@/lib/programs';
 import { useApi } from '@/lib/use-api';
 import type { Obj } from '@/lib/types';
 
@@ -29,22 +29,23 @@ function ProgramsInner() {
   const english = useApi<Obj>('/universities?limit=100', false); // English names, so "beykent" finds the Persian-named university too
   const universities = unis.data?.map((u) => ({ ...u, en: english.data?.data.find((x: Obj) => x.univ_key === u.institutionId)?.institution_name }));
   // Smart filters: per box, how many programs each value gives with the OTHER boxes applied.
-  const live = useApi<Obj>(`/programs/facets?${toQuery(applied, 1, 1)}`, false, true);
-  const list = useApi<Obj>(`/programs?${toQuery(applied, page, LIMIT)}`, false);
+  // With no filter chosen the numbers are the global ones already in /programs/filters: no extra request.
+  const live = useApi<Obj>(activeCount(applied) > 0 ? `/programs/facets?${toQuery(applied, 1, 1)}` : null, false, true);
+  const list = useApi<Obj>(`/programs?${toQuery(applied, page, LIMIT)}`, false, true);
 
   return (
     <>
       <PageHeader title="رشته‌ها" sub="در هر فیلتر می‌توانید چند مورد را انتخاب کنید یا تایپ کنید تا پیدا شود. برای ترم باز، همین‌جا درخواست بدهید." />
-      <ProgramFilters value={filters} onChange={setFilters} facets={facets.data} live={live.data} universities={universities} />
+      <ProgramFilters value={filters} onChange={setFilters} facets={facets.data} live={activeCount(applied) > 0 ? live.data : undefined} universities={universities} />
       <ErrorBox error={list.error} />
       {list.loading && !list.data && <Loading />}
       {list.data && (
-        <>
+        <div className={`transition-opacity ${list.refreshing ? 'opacity-60' : ''}`}>
           <p className="mb-4 text-sm font-semibold text-muted">{list.data.total.toLocaleString('en-US')} رشته پیدا شد</p>
           {list.data.data.length === 0 ? <Empty>رشته‌ای با این فیلترها پیدا نشد. فیلترها را کمتر کنید.</Empty>
             : list.data.data.map((p: Obj) => <ProgramCard key={p.program_id} p={p} />)}
           <Pager page={page} limit={LIMIT} total={list.data.total} onPage={(n) => { setPage(n); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
-        </>
+        </div>
       )}
     </>
   );
