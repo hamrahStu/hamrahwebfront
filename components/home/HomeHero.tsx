@@ -1,69 +1,87 @@
 'use client';
 import Link from 'next/link';
-import { IconArrow, IconCheck, IconSpark, IconWhatsApp } from '@/components/icons';
-import { API_URL } from '@/lib/api';
+import { IconArrow, IconCap, IconCheck, IconPin, IconSearch, IconSpark, IconWhatsApp } from '@/components/icons';
 import { whatsappLink } from '@/lib/site';
 import { useApi } from '@/lib/use-api';
 import type { Obj } from '@/lib/types';
-import { IstanbulScene } from './IstanbulScene';
 
 const fmt = (v: number | undefined) => (v === undefined ? '—' : v.toLocaleString('en-US'));
 
+// A designed sample of the programs page (no live data on purpose: it never changes or breaks with imports).
+const SAMPLE = [
+  { title: 'مهندسی نرم‌افزار', meta: 'استانبول · کارشناسی', tag: 'تخفیف شهریه' },
+  { title: 'پزشکی', meta: 'استانبول · دکترای پیوسته', tag: 'ترم باز' },
+  { title: 'معماری', meta: 'استانبول · کارشناسی', tag: 'ترم باز' },
+];
+
+function SampleCard({ title, meta, tag }: { title: string; meta: string; tag: string }) {
+  return (
+    <div className="relative flex flex-col rounded-3xl border border-slate-200/80 bg-white p-5 text-start shadow-[0_8px_30px_rgba(30,40,80,0.06)]">
+      <span className="absolute end-4 top-4 rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-extrabold text-brand">{tag}</span>
+      <div className="flex items-center gap-3">
+        <span className="grid h-14 w-16 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-slate-50 text-navy/60"><IconCap className="h-7 w-7" /></span>
+        <span className="space-y-1.5"><i className="block h-2 w-24 rounded-full bg-slate-200" /><i className="block h-2 w-14 rounded-full bg-slate-100" /></span>
+      </div>
+      <h3 className="mt-4 text-lg font-extrabold leading-7 text-navy">{title}</h3>
+      <p className="mt-1 flex items-center gap-1.5 text-xs text-muted"><IconPin className="h-4 w-4" />{meta}</p>
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+        <span className="space-y-1.5"><i className="block h-2 w-16 rounded-full bg-slate-200" /><i className="block h-3 w-24 rounded-full bg-navy/15" /></span>
+        <span className="rounded-full bg-brand px-4 py-2 text-[11px] font-extrabold text-white">ثبت درخواست</span>
+      </div>
+    </div>
+  );
+}
+
+/** Centered headline, then a browser-style preview of the real product (live programs) fading out below. */
 export function HomeHero() {
   const available = useApi<Obj>('/programs?limit=1&availability=Available', false);
-  const universities = useApi<Obj>('/universities?limit=100', false);
-  const logos: Obj[] = (universities.data?.data ?? []).filter((u: Obj) => u.has_logo).slice(0, 4);
 
   return (
-    <section className="grid items-center gap-10 py-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-10">
-      <div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-4 py-1.5 text-xs font-extrabold text-brand">
-          <IconSpark className="h-4 w-4" /> مشاوره و اخذ پذیرش برای شما رایگان است
-        </span>
-        <h1 className="mt-6 text-4xl font-extrabold leading-[1.5] text-navy sm:text-5xl lg:text-[3.3rem]">
-          دانشگاه و رشتهٔ رویایی‌ات را<br /><span className="relative text-brand">در ترکیه پیدا کن
-            <svg className="absolute -bottom-1 start-0 w-full text-brand/30" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden><path d="M3 7C80 1 220 1 297 6" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /></svg>
-          </span>
-        </h1>
-        <p className="mt-6 max-w-xl text-base leading-9 text-muted sm:text-lg">
-          همهٔ برنامه‌های دانشگاه‌های ترکیه با شهریهٔ واقعی و ترم باز؛ از انتخاب رشته تا روز اول دانشگاه، یک مشاور کنار توست.
-        </p>
+    <section className="relative pt-6 text-center md:pt-12">
+      <div className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[760px] w-screen -translate-x-1/2 [background:radial-gradient(40%_45%_at_50%_30%,rgba(214,39,56,0.10),transparent),radial-gradient(30%_40%_at_85%_30%,rgba(6,44,81,0.10),transparent),radial-gradient(30%_40%_at_15%_35%,rgba(6,44,81,0.07),transparent)]" />
 
-        <ul className="mt-7 space-y-3">
-          {['در بسیاری از برنامه‌ها پذیرش بدون آزمون ورودی اختصاصی ممکن است', 'شهریه مستقیم به حساب رسمی دانشگاه پرداخت می‌شود', 'از انتخاب رشته تا استقرار در ترکیه، کنار شما هستیم'].map((t) => (
-            <li key={t} className="flex items-center gap-3 text-sm font-bold text-navy"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-600"><IconCheck className="h-4 w-4" /></span>{t}</li>
-          ))}
-        </ul>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Link href="/programs" className="inline-flex h-13 items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(214,39,56,0.3)] transition hover:bg-brand-dark">دیدن رشته‌ها <IconArrow className="h-4 w-4" /></Link>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full border border-slate-300 bg-white px-6 text-sm font-extrabold text-navy transition hover:border-[#1fa855] hover:text-[#188a45]"><IconWhatsApp className="h-5 w-5 text-[#1fa855]" /> مشاورهٔ رایگان</a>
-        </div>
+      <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-extrabold text-navy shadow-sm">
+        <IconSpark className="h-4 w-4 text-brand" /> مشاوره و اخذ پذیرش برای شما رایگان است
+      </span>
+      <h1 className="mx-auto mt-6 max-w-4xl text-[1.85rem] font-extrabold leading-[1.45] tracking-tight text-navy sm:text-5xl lg:text-[3.5rem]">
+        دانشگاه و رشتهٔ رویایی‌ات را<br /><span className="text-brand">در ترکیه پیدا کن</span>
+      </h1>
+      <p className="mx-auto mt-6 max-w-2xl text-base leading-9 text-muted sm:text-lg">
+        همهٔ برنامه‌های دانشگاه‌های ترکیه با شهریهٔ واقعی و ترم باز؛ از انتخاب رشته تا روز اول دانشگاه، یک مشاور کنار توست.
+      </p>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <Link href="/programs" className="inline-flex h-13 items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-extrabold text-white shadow-[0_14px_30px_rgba(214,39,56,0.32)] transition hover:bg-brand-dark">دیدن رشته‌ها <IconArrow className="h-4 w-4" /></Link>
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex h-[52px] items-center gap-2 rounded-full border border-slate-300 bg-white px-6 text-sm font-extrabold text-navy transition hover:border-[#1fa855] hover:text-[#188a45]"><IconWhatsApp className="h-5 w-5 text-[#1fa855]" /> مشاورهٔ رایگان</a>
       </div>
 
-      {/* illustrated scene with floating UI cards */}
-      <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-        <div className="overflow-hidden rounded-[36px] shadow-[0_30px_80px_rgba(6,44,81,0.22)] ring-1 ring-slate-200/70 [aspect-ratio:600/560]">
-          <IstanbulScene className="h-full w-full" />
+      {/* product preview */}
+      <div className="relative mx-auto mt-14 max-w-5xl">
+        <div className="relative max-h-[430px] overflow-hidden rounded-t-[32px] border border-slate-200/80 bg-[#f6f8fc] shadow-[0_40px_100px_rgba(6,44,81,0.18)] [mask-image:linear-gradient(to_bottom,black_72%,transparent)]">
+          <div className="flex items-center gap-2 border-b border-slate-200/80 bg-white px-5 py-3.5">
+            <span className="flex gap-1.5" dir="ltr"><i className="h-3 w-3 rounded-full bg-[#ff5f57]" /><i className="h-3 w-3 rounded-full bg-[#febc2e]" /><i className="h-3 w-3 rounded-full bg-[#28c840]" /></span>
+            <span className="mx-auto flex h-8 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-slate-100 text-xs font-semibold text-slate-500"><IconSearch className="h-3.5 w-3.5" /> همراه دانشجو · رشته‌ها</span>
+          </div>
+          <div className="p-5 sm:p-7">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-2">
+                {['دانشگاه', 'مقطع', 'زبان تحصیل', 'شهر'].map((f) => <span key={f} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-navy/70">{f} ⌄</span>)}
+              </div>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {SAMPLE.map((c) => <SampleCard key={c.title} {...c} />)}
+            </div>
+          </div>
         </div>
-        <div className="floaty absolute -start-3 top-10 flex items-center gap-3 rounded-2xl bg-white p-3 pe-5 shadow-[0_18px_44px_rgba(6,44,81,0.18)] sm:-start-8">
+
+        <div className="floaty absolute -start-4 top-36 hidden items-center gap-3 rounded-2xl bg-white p-3 pe-5 text-start shadow-[0_18px_44px_rgba(6,44,81,0.2)] xl:flex xl:-start-40">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-emerald-50 text-emerald-600"><IconCheck className="h-5 w-5" /></span>
           <div><div className="text-sm font-extrabold text-navy">پرونده تأیید شد</div><div className="text-[11px] text-muted">پیگیری لحظه‌ای از پنل شما</div></div>
         </div>
-        <div className="floaty absolute -end-3 bottom-24 rounded-2xl bg-white p-4 shadow-[0_18px_44px_rgba(6,44,81,0.18)] [animation-delay:-3s] sm:-end-6">
+        {available.data && (
+        <div className="floaty absolute -end-4 top-52 hidden rounded-2xl bg-white p-4 text-start shadow-[0_18px_44px_rgba(6,44,81,0.2)] [animation-delay:-3s] xl:block xl:-end-36">
           <div className="text-3xl font-extrabold leading-none text-brand">{fmt(available.data?.total)}</div>
           <div className="mt-1.5 text-[11px] font-bold text-navy/70">برنامه با ترم باز</div>
         </div>
-        {logos.length > 0 && (
-          <div className="absolute -bottom-5 start-6 flex items-center gap-3 rounded-full bg-white py-2 pe-5 ps-2 shadow-[0_18px_44px_rgba(6,44,81,0.18)]">
-            <span className="flex -space-x-2 space-x-reverse" dir="ltr">
-              {logos.map((u) => (
-                // eslint-disable-next-line @next/next/no-img-element -- served by our own API
-                <img key={u.univ_key} src={`${API_URL}/universities/${u.univ_key}/logo${u.logo_v ? `?v=${u.logo_v}` : ''}`} alt="" className="h-9 w-9 rounded-full border-2 border-white bg-white object-contain p-0.5 ring-1 ring-slate-200" />
-              ))}
-            </span>
-            <span className="text-xs font-extrabold text-navy">{fmt(universities.data?.total)} دانشگاه همکار</span>
-          </div>
         )}
       </div>
     </section>

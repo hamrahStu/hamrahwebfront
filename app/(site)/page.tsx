@@ -42,7 +42,7 @@ export default function Home() {
       <HomeHero />
 
       {/* partner universities */}
-      <section className="">
+      <section className="-mt-10 md:-mt-16">
         <p className="mb-5 text-center text-sm font-bold text-muted">دانشگاه‌هایی که می‌توانید در آن‌ها درخواست بدهید</p>
         <UniversityStrip />
         <div className="mt-4 text-center"><Link href="/universities" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline">مشاهدهٔ همهٔ دانشگاه‌ها <IconArrow className="h-4 w-4" /></Link></div>
