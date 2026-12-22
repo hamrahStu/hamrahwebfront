@@ -40,7 +40,7 @@ export function SiteHeader() {
   ) : (
     <>
       {agent}
-      <Link href="/login" className={btnGhost} onClick={() => setOpen(false)}>ورود</Link>
+      <Link href="/login" className={btnGhost} onClick={() => setOpen(false)}>ورود به پنل</Link>
       <Link href="/register" className={btn} onClick={() => setOpen(false)}>ثبت‌نام</Link>
     </>
   );

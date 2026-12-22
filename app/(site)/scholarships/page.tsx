@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import { btnGhost, Card, PageHeader } from '@/components/ui';
-import { SITE } from '@/lib/site';
 
-export const metadata = { title: `بورسیه‌ها | ${SITE.name}` };
+export const metadata = { title: 'بورسیه و تخفیف شهریه دانشگاه‌های ترکیه', description: 'بورسیه‌ها و تخفیف شهریه دانشگاه‌های ترکیه و شرایط دریافت آن‌ها.', alternates: { canonical: '/scholarships' } };
 
 export default function ScholarshipsPage() {
   return (

@@ -1,7 +1,7 @@
+import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/ui';
-import { SITE } from '@/lib/site';
 
-export const metadata = { title: `سوالات متداول | ${SITE.name}` };
+export const metadata = { title: 'سوالات متداول', description: 'پاسخ پرسش‌های رایج دربارهٔ ثبت درخواست، مدارک، وضعیت پرونده و ترم‌های باز دانشگاه‌های ترکیه.', alternates: { canonical: '/faq' } };
 
 const FAQ = [
   ['چطور برای یک برنامه درخواست بدهم؟', 'ابتدا ثبت‌نام کنید، سپس در صفحهٔ برنامه‌ها روی «ثبت درخواست» بزنید و مراحل را کامل کنید. هر مرحله ذخیره می‌شود و می‌توانید بعداً ادامه دهید.'],
@@ -15,6 +15,7 @@ const FAQ = [
 export default function FaqPage() {
   return (
     <div className="mx-auto max-w-3xl">
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }} />
       <PageHeader title="سوالات متداول" sub="پاسخ پرسش‌های رایج دانشجویان" />
       <div className="space-y-3">
         {FAQ.map(([q, a]) => (

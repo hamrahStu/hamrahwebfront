@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { btn, Card, PageHeader } from '@/components/ui';
 import { SITE } from '@/lib/site';
 
-export const metadata = { title: `درباره ما | ${SITE.name}` };
+export const metadata = { title: 'درباره ما', description: 'همراه دانشجو (HD EDUCATION) مجموعهٔ مشاورهٔ تحصیلی در استانبول؛ انتخاب رشته، پذیرش دانشگاه‌های ترکیه، اقامت دانشجویی و استقرار.', alternates: { canonical: '/about' } };
 
 const VALUES = [
   { t: 'شفافیت', d: 'شهریه، ترم‌های باز و شرایط هر برنامه همان‌طور که هست نمایش داده می‌شود.' },

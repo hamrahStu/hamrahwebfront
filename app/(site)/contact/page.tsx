@@ -3,7 +3,7 @@ import { ContactForm } from '@/components/ContactForm';
 import { IconMail, IconPhone, IconPin, IconWhatsApp } from '@/components/icons';
 import { SITE, whatsappLink } from '@/lib/site';
 
-export const metadata = { title: `تماس با ما | ${SITE.name}` };
+export const metadata = { title: 'تماس با ما', description: 'تماس با دفتر همراه دانشجو در استانبول؛ تلفن، واتساپ و پیام برای مشاورهٔ رایگان تحصیل در ترکیه.', alternates: { canonical: '/contact' } };
 
 const chipBase = 'inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition';
 

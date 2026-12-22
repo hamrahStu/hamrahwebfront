@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
+import { organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { HomeHero } from '@/components/home/HomeHero';
 import { UniversityShowcase } from '@/components/home/UniversityShowcase';
 import { UniversityStrip } from '@/components/home/UniversityStrip';
@@ -36,9 +39,13 @@ const Heading = ({ kicker, title, sub }: { kicker: string; title: string; sub?: 
   </div>
 );
 
+export const metadata: Metadata = { title: { absolute: 'همراه دانشجو | تحصیل در ترکیه، پذیرش دانشگاه و مشاورهٔ رایگان' }, alternates: { canonical: '/' } };
+
 export default function Home() {
   return (
     <div className="space-y-24 md:space-y-32">
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       <HomeHero />
 
       {/* partner universities */}
