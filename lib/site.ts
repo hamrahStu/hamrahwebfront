@@ -15,7 +15,7 @@ export const SITE = {
     ],
     whatsapp: '905418601000',   // international number, digits only: used for the free-consultation chat
     telegram: '',   // username without @
-    instagram: '',  // username without @
+    instagram: 'hamrah_daneshju',  // username without @
     address: 'ترکیه، استانبول، بیلیکدوزو',
     coordinates: `41°00'39.8"N 28°39'19.2"E`,
     mapEmbed: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d376.3312377343527!2d28.65506302921349!3d41.01103540000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDHCsDAwJzM5LjgiTiAyOMKwMzknMTkuMiJF!5e0!3m2!1sen!2sus!4v1797599231941!5m2!1sen!2sus',

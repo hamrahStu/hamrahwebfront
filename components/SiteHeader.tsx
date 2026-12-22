@@ -3,9 +3,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
-import { AGENT_LOGIN_URL, NAV, SITE } from '@/lib/site';
+import { AGENT_LOGIN_URL, NAV, SITE, whatsappLink } from '@/lib/site';
 import { btn, btnGhost } from './ui';
-import { IconClose, IconMenu } from './icons';
+import { IconCap, IconCheck, IconClock, IconClose, IconInstagram, IconMail, IconMenu, IconPhone, IconPin, IconTelegram, IconWhatsApp } from './icons';
 import { LogoMark } from './Logo';
 
 export function Logo({ className = '', onDark = false }: { className?: string; onDark?: boolean }) {
@@ -67,36 +67,87 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const c = SITE.contact;
-  const col = 'flex flex-col gap-2 text-sm text-white/75 [&_a]:transition [&_a:hover]:text-white';
-  const h = 'mb-3 text-sm font-extrabold text-white';
+  const link = 'text-sm text-white/70 transition hover:text-white';
+  const h = 'mb-5 text-sm font-extrabold text-white';
+  const social = 'grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:-translate-y-0.5 hover:border-transparent hover:bg-brand hover:text-white';
+  const TRUST = [
+    { icon: IconCheck, t: 'مشاوره و اخذ پذیرش رایگان' },
+    { icon: IconCap, t: 'همکاری رسمی با دانشگاه‌های ترکیه' },
+    { icon: IconPin, t: 'دفتر فعال در استانبول' },
+    { icon: IconPhone, t: 'پشتیبانی تا روز استقرار' },
+  ];
   return (
-    <footer className="mt-16 bg-navy text-white/80">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-4">
-        <div className="md:col-span-1">
-          <Logo onDark />
-          <p className="mt-3 text-sm leading-7 text-white/70">{SITE.tagline}. جستجوی برنامه، ثبت درخواست و پیگیری پرونده در یک‌جا.</p>
+    <footer className="mt-24 bg-navy text-white/80">
+      {/* trust strip */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 lg:grid-cols-4">
+          {TRUST.map((x) => (
+            <div key={x.t} className="flex items-center gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-white"><x.icon className="h-5 w-5" /></span>
+              <span className="text-sm font-bold leading-6 text-white">{x.t}</span>
+            </div>
+          ))}
         </div>
-        <div><div className={h}>دسترسی سریع</div><div className={col}>
-          <Link href="/programs">برنامه‌های تحصیلی</Link>
-          <Link href="/universities">دانشگاه‌ها</Link>
-          <Link href="/scholarships">بورسیه‌ها</Link>
-          <Link href="/faq">سوالات متداول</Link>
-        </div></div>
-        <div><div className={h}>همراه دانشجو</div><div className={col}>
-          <Link href="/about">درباره ما</Link>
-          <Link href="/contact">تماس با ما</Link>
-          <Link href="/register">ثبت‌نام دانشجو</Link>
-          <Link href="/admin/login">ورود مدیران</Link>
-        </div></div>
-        <div><div className={h}>ارتباط با ما</div><div className={col}>
-          {c.email && <a dir="ltr" href={`mailto:${c.email}`}>{c.email}</a>}
-          {c.phone && <a dir="ltr" href={`tel:${c.phones[0].tel}`}>{c.phone}</a>}
-          {c.telegram && <a dir="ltr" href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer">Telegram: @{c.telegram}</a>}
-          {c.instagram && <a dir="ltr" href={`https://instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer">Instagram: @{c.instagram}</a>}
-          {!c.email && !c.phone && !c.telegram && !c.instagram && <Link href="/contact">صفحهٔ تماس</Link>}
-        </div></div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">© {SITE.name} — همهٔ حقوق محفوظ است</div>
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div>
+          <Logo onDark />
+          <p className="mt-5 max-w-sm text-sm leading-8 text-white/70">
+            همراه دانشجو (HD EDUCATION) مجموعهٔ مشاورهٔ تحصیلی در استانبول است؛ از انتخاب رشته و دانشگاه تا پذیرش، اقامت و استقرار در ترکیه، کنار دانشجویان ایرانی هستیم.
+          </p>
+          <div className="mt-6 flex items-center gap-2.5">
+            {c.instagram && <a className={social} href={`https://www.instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام"><IconInstagram className="h-5 w-5" /></a>}
+            {c.whatsapp && <a className={social} href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="واتساپ"><IconWhatsApp className="h-5 w-5" /></a>}
+            {c.telegram && <a className={social} href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer" aria-label="تلگرام"><IconTelegram className="h-5 w-5" /></a>}
+            {c.email && <a className={social} href={`mailto:${c.email}`} aria-label="ایمیل"><IconMail className="h-5 w-5" /></a>}
+          </div>
+          {c.instagram && <a dir="ltr" href={`https://www.instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-xs font-semibold text-white/60 transition hover:text-white">@{c.instagram}</a>}
+        </div>
+
+        <div>
+          <div className={h}>دسترسی سریع</div>
+          <nav className="flex flex-col gap-3.5">
+            <Link className={link} href="/programs">رشته‌ها</Link>
+            <Link className={link} href="/universities">دانشگاه‌ها</Link>
+            <Link className={link} href="/scholarships">بورسیه‌ها</Link>
+            <Link className={link} href="/faq">سوالات متداول</Link>
+            <Link className={link} href="/about">درباره ما</Link>
+          </nav>
+        </div>
+
+        <div>
+          <div className={h}>حساب کاربری</div>
+          <nav className="flex flex-col gap-3.5">
+            <Link className={link} href="/register">ثبت‌نام دانشجو</Link>
+            <Link className={link} href="/login">ورود دانشجو</Link>
+            <a className={link} href={AGENT_LOGIN_URL} target="_blank" rel="noopener noreferrer">ورود ایجنت</a>
+            <Link className={link} href="/contact">تماس با ما</Link>
+          </nav>
+        </div>
+
+        <div>
+          <div className={h}>ارتباط با ما</div>
+          <ul className="space-y-4 text-sm">
+            {c.address && <li className="flex gap-3 text-white/70"><IconPin className="mt-0.5 h-5 w-5 shrink-0 text-[#ff7b88]" /><span>{c.address}</span></li>}
+            {c.phones.length > 0 && (
+              <li className="flex gap-3"><IconPhone className="mt-0.5 h-5 w-5 shrink-0 text-[#ff7b88]" />
+                <span className="flex flex-col gap-1.5">{c.phones.map((p) => <a key={p.tel} dir="ltr" className={`${link} text-start`} href={`tel:${p.tel}`}>{p.display}</a>)}</span>
+              </li>
+            )}
+            {c.email && <li className="flex gap-3"><IconMail className="mt-0.5 h-5 w-5 shrink-0 text-[#ff7b88]" /><a dir="ltr" className={link} href={`mailto:${c.email}`}>{c.email}</a></li>}
+            {c.hours && <li className="flex gap-3 text-white/70"><IconClock className="mt-0.5 h-5 w-5 shrink-0 text-[#ff7b88]" /><span>{c.hours}</span></li>}
+          </ul>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-white transition hover:bg-brand-dark"><IconWhatsApp className="h-5 w-5" /> مشاورهٔ رایگان در واتساپ</a>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/55 sm:flex-row">
+          <span>© 2026 {SITE.name} · HD EDUCATION. همهٔ حقوق محفوظ است.</span>
+          <span>استانبول، ترکیه</span>
+        </div>
+      </div>
     </footer>
   );
 }

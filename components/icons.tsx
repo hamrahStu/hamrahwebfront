@@ -36,3 +36,6 @@ export const IconTag = base(<><path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z" /><circle
 export const IconShield = base(<><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>);
 export const IconPlane = base(<path d="M21 3L3 10.5l6 2.5 2.5 6zM9 13l12-10" />);
 export const IconSpark = base(<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" />);
+export const IconInstagram = base(<><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></>);
+export const IconTelegram = base(<path d="M21 4L3 11l6 2.2L11 20l3-4 5 3.6zM9 13.2L21 4" />);
+export const IconClock = base(<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>);
