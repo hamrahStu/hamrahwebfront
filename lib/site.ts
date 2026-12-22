@@ -39,3 +39,6 @@ export const NAV = [
 /** Opens a WhatsApp chat with the office, with the first message already typed. */
 export const whatsappLink = (text = 'سلام، برای مشاوره رایگان پیام می‌دهم.', number = SITE.contact.whatsapp) =>
   `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+
+/** Fields shown as quick links on the home page (each opens /programs?q=...). */
+export const POPULAR = ['پزشکی', 'دندانپزشکی', 'فیزیوتراپی', 'پرستاری', 'داروسازی', 'روان‌شناسی', 'مهندسی نرم‌افزار', 'معماری', 'مدیریت بازرگانی', 'هوش مصنوعی'];

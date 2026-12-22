@@ -12,8 +12,16 @@ const LIMIT = 50;
 
 // /programs?institutionId=6 (the link from a university page) starts with that university chosen.
 function ProgramsInner() {
-  const id = useSearchParams().get('institutionId');
-  const start: Filters = { ...EMPTY_FILTERS, institutionId: id && /^\d+$/.test(id) ? [id] : [] };
+  const params = useSearchParams();
+  const id = params.get('institutionId');
+  // /programs?q=پزشکی&qualification=Bachelor&city=Istanbul&language=g:English (links from the home page)
+  const many = (k: string) => params.getAll(k).map((v) => v.trim().slice(0, 80)).filter(Boolean).slice(0, 10);
+  const start: Filters = {
+    ...EMPTY_FILTERS,
+    institutionId: id && /^\d+$/.test(id) ? [id] : [],
+    q: many('q').map((v) => (v.startsWith('p:') || v.startsWith('text:') ? v : `text:${v}`)),
+    qualification: many('qualification'), city: many('city'), language: many('language'), availability: many('availability'),
+  };
   const [filters, setFilters] = useState<Filters>(start); // what the user sees in the form
   const [applied, setApplied] = useState<Filters>(start); // what is searched (title text is delayed while typing)
   const [page, setPage] = useState(1);
