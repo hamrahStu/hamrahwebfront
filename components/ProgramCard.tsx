@@ -12,8 +12,11 @@ import type { Obj } from '@/lib/types';
 
 const PALETTE = ['from-rose-500 to-red-600', 'from-sky-500 to-blue-600', 'from-emerald-500 to-teal-600', 'from-amber-500 to-orange-600', 'from-violet-500 to-purple-600', 'from-slate-600 to-slate-800'];
 
+/** Address of a university's logo; `w` asks the backend for a small copy (128, 256 or 480 px wide are kept ready). */
+export const logoUrl = (id: number | string, v?: number | null, w = 256) => `${API_URL}/universities/${id}/logo?w=${w}${v ? `&v=${v}` : ''}`;
+
 /** The university's logo (served by the backend). If it has none, or fails to load, the initials are shown instead. */
-export function UniversityMark({ name, id, size = 'h-20 w-20', logoV }: { name: string | null; id: number | null; size?: string; logoV?: number | null }) {
+export function UniversityMark({ name, id, size = 'h-20 w-20', logoV, px = 256 }: { name: string | null; id: number | null; size?: string; logoV?: number | null; px?: 128 | 256 | 480 }) {
   const [failed, setFailed] = useState(false);
   const initials = (name ?? '?').split(/\s+/).filter((w) => /^[A-Za-z]/.test(w) && w.length > 2).slice(0, 2).map((w) => w[0]).join('') || '?';
   if (id && !failed) {
@@ -21,7 +24,7 @@ export function UniversityMark({ name, id, size = 'h-20 w-20', logoV }: { name: 
       <div className={`block ${size} overflow-hidden rounded-2xl border border-slate-200 bg-white p-2`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- served by our own API, already sized */}
         <img
-          src={`${API_URL}/universities/${id}/logo${logoV ? `?v=${logoV}` : ''}`}
+          src={logoUrl(id, logoV, px)}
           alt={name ?? ''}
           loading="lazy"
           onError={() => setFailed(true)}

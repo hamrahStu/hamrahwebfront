@@ -51,7 +51,7 @@ function Detail() {
       <p className="mb-4 text-sm"><A href="/universities">← همهٔ دانشگاه‌ها</A></p>
       <Card>
         <div className="flex flex-wrap items-center gap-5">
-          <UniversityMark name={u.institution_name} id={u.has_logo ? u.univ_key : null} logoV={u.logo_v} size="h-28 w-40" />
+          <UniversityMark name={u.institution_name} id={u.has_logo ? u.univ_key : null} logoV={u.logo_v} size="h-28 w-40" px={480} />
           <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-extrabold tracking-wide" dir="ltr">{u.institution_name}</h1>
             {u.name_fa && <div className="mt-1 text-sm text-muted">{u.name_fa}</div>}

@@ -33,8 +33,9 @@ function SampleCard({ title, meta, tag }: { title: string; meta: string; tag: st
 }
 
 /** Centered headline, then a browser-style preview of the real product (live programs) fading out below. */
-export function HomeHero() {
-  const available = useApi<Obj>('/programs?limit=1&availability=Available', false);
+export function HomeHero({ available: availableCount }: { available?: number | null }) {
+  const fetched = useApi<Obj>(availableCount != null ? null : '/programs?limit=1&availability=Available', false);
+  const available = { data: availableCount != null ? { total: availableCount } : fetched.data };
 
   return (
     <section className="relative pt-6 text-center md:pt-12">

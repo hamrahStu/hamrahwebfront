@@ -6,6 +6,7 @@ import { HomeHero } from '@/components/home/HomeHero';
 import { UniversityShowcase } from '@/components/home/UniversityShowcase';
 import { UniversityStrip } from '@/components/home/UniversityStrip';
 import { IconArrow, IconCap, IconCheck, IconFile, IconGlobe, IconPin, IconPlane, IconSearch, IconTag, IconUpload, IconUsers, IconWhatsApp } from '@/components/icons';
+import { homeData } from '@/lib/server-data';
 import { whatsappLink } from '@/lib/site';
 
 const SERVICES = [
@@ -41,17 +42,18 @@ const Heading = ({ kicker, title, sub }: { kicker: string; title: string; sub?: 
 
 export const metadata: Metadata = { title: { absolute: 'همراه دانشجو | تحصیل در ترکیه، پذیرش دانشگاه و مشاورهٔ رایگان' }, alternates: { canonical: '/' } };
 
-export default function Home() {
+export default async function Home() {
+  const d = await homeData();
   return (
     <div className="space-y-24 md:space-y-32">
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
-      <HomeHero />
+      <HomeHero available={d.available} />
 
       {/* partner universities */}
       <section className="-mt-10 md:-mt-16">
         <p className="mb-5 text-center text-sm font-bold text-muted">دانشگاه‌هایی که می‌توانید در آن‌ها درخواست بدهید</p>
-        <UniversityStrip />
+        <UniversityStrip universities={d.universities} />
         <div className="mt-4 text-center"><Link href="/universities" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline">مشاهدهٔ همهٔ دانشگاه‌ها <IconArrow className="h-4 w-4" /></Link></div>
       </section>
 
@@ -69,7 +71,7 @@ export default function Home() {
         </div>
       </section>
 
-      <UniversityShowcase />
+      <UniversityShowcase universities={d.universities} />
 
       {/* how it works */}
       <section className="relative isolate overflow-hidden rounded-[40px] bg-navy px-6 py-14 text-white md:px-12 md:py-20">

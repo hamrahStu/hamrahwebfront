@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Vazirmatn } from "next/font/google";
 import { AuthProvider } from "@/lib/auth";
 import { Suspense } from "react";
+import { preconnect } from "react-dom";
 import { DebugPanel } from "@/components/DebugPanel";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SITE_URL } from "@/lib/seo";
@@ -25,13 +26,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#062c51', width: 'device-width', initialScale: 1 };
 
+const API_ORIGIN = (() => { try { return new URL(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4010/api').origin; } catch { return null; } })();
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  if (API_ORIGIN) { preconnect(API_ORIGIN); preconnect(API_ORIGIN, { crossOrigin: 'anonymous' }); } // open the connection to the API early (pictures + data)
   return (
     <html lang="fa" dir="rtl" className={`${vazir.variable} h-full antialiased`}>
       <body className="min-h-full pb-10">
         <AuthProvider>
           {children}
-          <DebugPanel />
+          {process.env.NODE_ENV !== 'production' && <DebugPanel />}
           <Suspense fallback={null}><WhatsAppFloat /></Suspense>
         </AuthProvider>
       </body>
