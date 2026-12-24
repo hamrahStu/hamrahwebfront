@@ -30,7 +30,7 @@ export default function StudentsPage() {
         {list.data && (
           <div>
             {list.data.data.length === 0 ? <Empty>دانشجویی پیدا نشد.</Empty> : (
-              <ul className="divide-y divide-slate-100 rounded-3xl border border-rose-200/60 bg-white/80 text-sm">
+              <ul className="divide-y divide-slate-100 rounded-3xl border border-slate-200/70 bg-white text-sm">
                 {list.data.data.map((s: Obj) => (
                   <li key={s.id} className="flex items-center justify-between gap-3 p-4">
                     <span dir="auto"><b>{s.full_name || 'بدون نام'}</b> <span className="text-muted" dir="ltr">{s.phone}</span></span>

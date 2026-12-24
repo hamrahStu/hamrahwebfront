@@ -21,10 +21,10 @@ export const Button = (p: ButtonHTMLAttributes<HTMLButtonElement> & { ghost?: bo
 
 export function Card({ title, children, right, className }: { title?: string; children: ReactNode; right?: ReactNode; className?: string }) {
   return (
-    <section className={`mb-5 rounded-[28px] border border-rose-200/60 bg-white/80 p-5 shadow-[0_10px_40px_rgba(30,40,80,0.06)] backdrop-blur md:p-6 ${className ?? ''}`}>
+    <section className={`card mb-5 rounded-[28px] border border-rose-200/60 bg-white/80 p-5 shadow-[0_10px_40px_rgba(30,40,80,0.06)] backdrop-blur md:p-6 ${className ?? ''}`}>
       {(title || right) && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-extrabold">{title}</h2>
+          <h2 className="card-title text-base font-extrabold">{title}</h2>
           {right}
         </div>
       )}
@@ -34,7 +34,7 @@ export function Card({ title, children, right, className }: { title?: string; ch
 }
 
 export const PageHeader = ({ title, sub, right }: { title: string; sub?: string; right?: ReactNode }) => (
-  <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <div className="page-head mb-6 flex flex-wrap items-end justify-between gap-3">
     <div>
       <h1 className="text-2xl font-extrabold md:text-3xl">{title}</h1>
       {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
@@ -113,7 +113,7 @@ export const Badge = ({ value }: { value: string }) => (
 );
 
 export const Stat = ({ label, value, tone }: { label: string; value: ReactNode; tone?: 'brand' }) => (
-  <div className="rounded-3xl border border-rose-200/60 bg-white/80 p-5 shadow-[0_10px_40px_rgba(30,40,80,0.05)]">
+  <div className={`stat rounded-3xl border border-rose-200/60 bg-white/80 p-5 shadow-[0_10px_40px_rgba(30,40,80,0.05)] ${tone === 'brand' ? 'stat-brand' : ''}`}>
     <div className={`text-3xl font-extrabold ${tone === 'brand' ? 'text-brand' : ''}`}>{value}</div>
     <div className="mt-1 text-xs font-semibold text-muted">{label}</div>
   </div>
@@ -159,7 +159,7 @@ export const A = ({ href, children }: { href: string; children: ReactNode }) => 
 
 /** Tables share one look. Wrap in <TableWrap> so wide ones scroll on phones. */
 export const TableWrap = ({ children }: { children: ReactNode }) => (
-  <div className="overflow-x-auto rounded-3xl border border-rose-200/60 bg-white/80">{children}</div>
+  <div className="tablewrap overflow-x-auto rounded-3xl border border-rose-200/60 bg-white/80">{children}</div>
 );
 export const th = 'p-3 text-start text-xs font-bold text-slate-500';
 

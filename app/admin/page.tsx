@@ -17,7 +17,7 @@ export default function AdminHome() {
           <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
             <Stat label="برنامه در کاتالوگ" value={data.programs.toLocaleString('en-US')} />
             <Stat label="دانشجو" value={data.students} />
-            <Stat label="مدیر" value={data.admins} />
+            <Stat label="ادمین" value={data.admins} />
             <Stat label="مدرک در انتظار بررسی" value={data.documents_to_review} tone="brand" />
             <Stat label="ایمپورت در انتظار تأیید" value={data.pending_imports} />
           </div>
@@ -49,7 +49,7 @@ export default function AdminHome() {
             )}
           </Card>
 
-          <Card title="امکانات مدیر">
+          <Card title="امکانات ادمین">
             <ul className="grid gap-3 text-sm md:grid-cols-2">
               <li className="rounded-2xl bg-slate-50 p-4"><A href="/admin/import">ایمپورت برنامه‌ها</A><p className="mt-1 text-muted">آپلود فایل JSON، پیش‌نمایش تغییرات (جدید / تغییرکرده) و سپس تأیید یا رد.</p></li>
               <li className="rounded-2xl bg-slate-50 p-4"><A href="/admin/applications">درخواست‌ها</A><p className="mt-1 text-muted">تغییر وضعیت، پیام برای دانشجو، یادداشت داخلی، درخواست مدرک و تأیید/رد مدارک.</p></li>

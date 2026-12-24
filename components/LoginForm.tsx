@@ -54,7 +54,7 @@ export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
         ? ['بررسی درخواست‌ها و تغییر وضعیت پرونده‌ها', 'بررسی و تأیید مدارک دانشجویان', 'مدیریت و به‌روزرسانی فهرست برنامه‌ها']
         : ['جستجو در همه برنامه‌های دانشگاه‌های ترکیه', 'ثبت درخواست در چند مرحله ساده', 'پیگیری وضعیت پرونده و پیام‌های کارشناسان']}
       footer={admin
-        ? <div className="flex flex-wrap items-center justify-between gap-2"><span>دانشجو هستید؟ <Link href="/login" className="font-semibold text-rose-300 hover:underline">ورود دانشجویان</Link></span><BackToSite /></div>
+        ? <div className="flex flex-wrap items-center justify-between gap-2"><span>دانشجو هستید؟ <Link href="/login" className="font-semibold text-rose-300 hover:underline">ورود دانشجویان</Link></span><BackToSite dark /></div>
         : <>حساب ندارید؟ <A href="/register">ثبت‌نام</A> · ادمین هستید؟ <A href="/admin/login">ورود ادمین</A></>}
     >
       <form onSubmit={submit}>

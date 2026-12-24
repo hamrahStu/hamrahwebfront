@@ -26,9 +26,9 @@ export default function Dashboard() {
         const next = todo ?? draft;
         if (!next) return null;
         return (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-gradient-to-l from-navy to-navy-700 p-5 text-white shadow-[0_14px_40px_rgba(6,44,81,0.25)] md:p-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-navy p-5 text-white shadow-[0_14px_40px_rgba(6,44,81,0.25)] md:p-6">
             <div>
-              <div className="text-xs font-bold text-rose-300">{todo ? 'اقدام لازم' : 'قدم بعدی'}</div>
+              <div className="text-xs font-bold text-[#ff7b88]">{todo ? 'اقدام لازم' : 'قدم بعدی'}</div>
               <div className="mt-1 text-lg font-extrabold">{todo ? 'کارشناس مدرک جدیدی از شما خواسته است' : 'درخواست ناتمام خود را کامل کنید'}</div>
               <div className="mt-1 text-sm text-white/80" dir="auto">{tr('title', next.programs?.title) || `برنامه ${next.program_id}`}</div>
             </div>
