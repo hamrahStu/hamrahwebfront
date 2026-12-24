@@ -31,7 +31,6 @@ export const NAV = [
   { href: '/programs', label: 'رشته‌ها' },
   { href: '/universities', label: 'دانشگاه‌ها' },
   { href: '/scholarships', label: 'بورسیه‌ها' },
-  { href: '/faq', label: 'سوالات متداول' },
   { href: '/about', label: 'درباره ما' },
   { href: '/contact', label: 'تماس با ما' },
 ];

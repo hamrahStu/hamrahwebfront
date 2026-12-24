@@ -36,7 +36,7 @@ export function FeaturedPrograms() {
             <p className="mt-2 flex items-center gap-1.5 text-xs text-muted"><IconPin className="h-4 w-4" />{placeFa(p.city, p.country)} · {QUAL_FA[p.qualification] ?? p.qualification}</p>
             {t && (
               <div className="mt-auto flex items-end justify-between border-t border-slate-100 pt-4">
-                <span className="text-xs font-bold text-navy/70">{termFa(t.academicTerm)}<br />شهریهٔ سالانه</span>
+                <span className="text-xs font-bold text-navy/70">{termFa(t.academicTerm)}<br />شهریه سالانه</span>
                 <span className="text-end" dir="ltr">
                   {off > 0 && <s className="block text-xs text-slate-400">{Number(t.standardTuition).toLocaleString('en-US')}</s>}
                   <b className="text-xl font-extrabold text-navy">{money(finalPrice(t), cur) ?? '—'}</b>
@@ -46,7 +46,7 @@ export function FeaturedPrograms() {
           </Link>
         );
       })}
-      <div className="col-span-full mt-2 text-center"><Link href="/programs?availability=Available" className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-8 text-sm font-bold text-white transition hover:bg-navy-700">دیدن همهٔ برنامه‌ها <IconArrow className="h-4 w-4" /></Link></div>
+      <div className="col-span-full mt-2 text-center"><Link href="/programs?availability=Available" className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-8 text-sm font-bold text-white transition hover:bg-navy-700">دیدن همه برنامه‌ها <IconArrow className="h-4 w-4" /></Link></div>
     </div>
   );
 }

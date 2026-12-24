@@ -24,7 +24,7 @@ export default function MyApplications() {
             </div>
             <div className="flex items-center gap-4">
               {a.status === 'draft' && (
-                <div className="w-40"><div className="mb-1 text-xs text-muted">مرحلهٔ {a.current_step} از ۶</div>
+                <div className="w-40"><div className="mb-1 text-xs text-muted">مرحله {a.current_step} از ۶</div>
                   <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-brand" style={{ width: `${(a.current_step / 6) * 100}%` }} /></div></div>
               )}
               <Badge value={a.status} />

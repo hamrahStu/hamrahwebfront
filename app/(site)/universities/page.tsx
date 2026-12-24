@@ -64,9 +64,9 @@ export default function UniversitiesPage() {
                       <div className="flex items-center gap-2"><IconPin className="h-4 w-4 text-brand" />{[u.municipality_name, u.nation_name].filter(Boolean).join('، ') || '—'}</div>
                       {site && <a href={site.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-semibold text-brand hover:underline" dir="ltr"><IconGlobe className="h-4 w-4" />{site.label}</a>}
                     </div>
-                    <div className="mt-4 rounded-2xl bg-brand-soft px-4 py-2 text-xs font-bold text-brand">{u.programs_count.toLocaleString('en-US')} برنامهٔ تحصیلی</div>
+                    <div className="mt-4 rounded-2xl bg-brand-soft px-4 py-2 text-xs font-bold text-brand">{u.programs_count.toLocaleString('en-US')} برنامه تحصیلی</div>
                     <div className="mt-auto flex flex-wrap gap-2 pt-5">
-                      <Link href={`/universities/${u.univ_key}`} className={btn}>مشاهدهٔ جزئیات</Link>
+                      <Link href={`/universities/${u.univ_key}`} className={btn}>مشاهده جزئیات</Link>
                       {u.programs_count > 0 && <Link href={`/programs?institutionId=${u.univ_key}`} className={btnGhost}>برنامه‌ها</Link>}
                     </div>
                   </article>

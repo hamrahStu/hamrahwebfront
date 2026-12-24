@@ -11,11 +11,23 @@ const ACCESS = 'hw_access';
 const REFRESH = 'hw_refresh';
 const isBrowser = () => typeof window !== 'undefined';
 
+// "Remember me" on  -> tokens stay in localStorage (survive closing the browser).
+// "Remember me" off -> tokens go to sessionStorage (gone when the tab/browser is closed).
+const stores = () => [sessionStorage, localStorage];
+const find = (key: string) => { for (const st of stores()) { const v = st.getItem(key); if (v) return v; } return null; };
+
 export const tokens = {
-  get access() { return isBrowser() ? localStorage.getItem(ACCESS) : null; },
-  get refresh() { return isBrowser() ? localStorage.getItem(REFRESH) : null; },
-  set(access: string, refresh: string) { localStorage.setItem(ACCESS, access); localStorage.setItem(REFRESH, refresh); clearApiCache(); },
-  clear() { localStorage.removeItem(ACCESS); localStorage.removeItem(REFRESH); clearApiCache(); },
+  get access() { return isBrowser() ? find(ACCESS) : null; },
+  get refresh() { return isBrowser() ? find(REFRESH) : null; },
+  /** `remember` omitted = keep using the store the session already lives in (token refresh). */
+  set(access: string, refresh: string, remember?: boolean) {
+    const keep = remember ?? !sessionStorage.getItem(REFRESH);
+    const [on, off] = keep ? [localStorage, sessionStorage] : [sessionStorage, localStorage];
+    on.setItem(ACCESS, access); on.setItem(REFRESH, refresh);
+    off.removeItem(ACCESS); off.removeItem(REFRESH);
+    clearApiCache();
+  },
+  clear() { for (const st of stores()) { st.removeItem(ACCESS); st.removeItem(REFRESH); } clearApiCache(); },
 };
 
 export class ApiError extends Error {

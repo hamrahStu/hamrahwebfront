@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/seo';
+import { Faq } from '@/components/home/Faq';
 import { HomeHero } from '@/components/home/HomeHero';
 import { UniversityShowcase } from '@/components/home/UniversityShowcase';
 import { UniversityStrip } from '@/components/home/UniversityStrip';
@@ -10,17 +11,17 @@ import { homeData } from '@/lib/server-data';
 import { whatsappLink } from '@/lib/site';
 
 const SERVICES = [
-  { icon: IconSearch, title: 'مشاورهٔ انتخاب رشته و دانشگاه', text: 'بودجه، زبان تحصیل، اعتبار دانشگاه و هدف آیندهٔ شما را کنار هم می‌گذاریم تا انتخاب بر اساس نام‌آوری نباشد؛ بر اساس تناسب.', hot: false },
+  { icon: IconSearch, title: 'مشاوره انتخاب رشته و دانشگاه', text: 'بودجه، زبان تحصیل، اعتبار دانشگاه و هدف آینده شما را کنار هم می‌گذاریم تا انتخاب بر اساس نام‌آوری نباشد؛ بر اساس تناسب.', hot: false },
   { icon: IconFile, title: 'پذیرش و ثبت‌نام', text: 'در بسیاری از برنامه‌های دانشگاه‌های خصوصی، پذیرش بدون آزمون ورودی اختصاصی ممکن است. پرونده را قدم‌به‌قدم پیگیری می‌کنیم.', hot: true },
   { icon: IconTag, title: 'بورسیه و تخفیف شهریه', text: 'شهریه، تخفیف‌ها و شرایط پرداخت دانشگاه‌ها را مقایسه می‌کنیم تا پیشنهاد مالی مناسب‌تری برای شما پیدا شود.', hot: false },
-  { icon: IconGlobe, title: 'تحصیل به ترکی یا انگلیسی', text: 'برنامه‌های انگلیسی و ترکی، و دانشگاه‌هایی که پیش از رشته، دورهٔ آمادگی زبان دارند.', hot: false },
+  { icon: IconGlobe, title: 'تحصیل به ترکی یا انگلیسی', text: 'برنامه‌های انگلیسی و ترکی، و دانشگاه‌هایی که پیش از رشته، دوره آمادگی زبان دارند.', hot: false },
   { icon: IconPin, title: 'اقامت دانشجویی', text: 'راهنمایی و پیگیری مدارک و شرایط قانونی اقامت، همراه با آگاهی از اعتبار ثبت‌نام و وضعیت دانشگاه.', hot: false },
   { icon: IconPlane, title: 'استقبال و استقرار', text: 'هماهنگی استقبال فرودگاهی، معرفی خوابگاه و همراهی در ثبت‌نام حضوری؛ تا در روزهای اول تنها نباشید.', hot: false },
 ];
 
 const STEPS = [
   { icon: IconSearch, title: 'برنامه را پیدا کنید', text: 'با فیلتر دانشگاه، مقطع، زبان، شهر و شهریه، دقیق همان چیزی را ببینید که می‌خواهید.' },
-  { icon: IconFile, title: 'درخواست بسازید', text: 'اطلاعات شخصی و تحصیلی را در چند مرحلهٔ ساده وارد کنید.' },
+  { icon: IconFile, title: 'درخواست بسازید', text: 'اطلاعات شخصی و تحصیلی را در چند مرحله ساده وارد کنید.' },
   { icon: IconUpload, title: 'مدارک را بفرستید', text: 'پاسپورت، ریز نمرات و مدرک زبان را امن بارگذاری کنید.' },
   { icon: IconCap, title: 'پذیرش بگیرید', text: 'وضعیت پرونده و پیام کارشناسان را از پنل خود دنبال کنید.' },
 ];
@@ -28,7 +29,7 @@ const STEPS = [
 const PROMISES = [
   'مشاوره و اخذ پذیرش برای شما رایگان است',
   'شهریه مستقیماً به حساب رسمی دانشگاه پرداخت می‌شود',
-  'هزینه‌ها از ابتدا شفاف است؛ بدون هزینهٔ پنهان',
+  'هزینه‌ها از ابتدا شفاف است؛ بدون هزینه پنهان',
   'پشتیبانی فقط تا پذیرش نیست؛ بعد از آن هم کنار شما هستیم',
 ];
 
@@ -40,7 +41,7 @@ const Heading = ({ kicker, title, sub }: { kicker: string; title: string; sub?: 
   </div>
 );
 
-export const metadata: Metadata = { title: { absolute: 'همراه دانشجو | تحصیل در ترکیه، پذیرش دانشگاه و مشاورهٔ رایگان' }, alternates: { canonical: '/' } };
+export const metadata: Metadata = { title: { absolute: 'همراه دانشجو | تحصیل در ترکیه، پذیرش دانشگاه و مشاوره رایگان' }, alternates: { canonical: '/' } };
 
 export default async function Home() {
   const d = await homeData();
@@ -54,7 +55,7 @@ export default async function Home() {
       <section className="-mt-10 md:-mt-16">
         <p className="mb-5 text-center text-sm font-bold text-muted">دانشگاه‌هایی که می‌توانید در آن‌ها درخواست بدهید</p>
         <UniversityStrip universities={d.universities} />
-        <div className="mt-4 text-center"><Link href="/universities" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline">مشاهدهٔ همهٔ دانشگاه‌ها <IconArrow className="h-4 w-4" /></Link></div>
+        <div className="mt-4 text-center"><Link href="/universities" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline">مشاهده همه دانشگاه‌ها <IconArrow className="h-4 w-4" /></Link></div>
       </section>
 
       {/* services */}
@@ -100,8 +101,8 @@ export default async function Home() {
         <div>
           <span className="text-xs font-extrabold tracking-wide text-brand">چرا همراه دانشجو</span>
           <h2 className="mt-2 text-3xl font-extrabold leading-snug text-navy md:text-4xl">شفاف، رایگان برای شما، و تا آخر مسیر</h2>
-          <p className="mt-4 leading-9 text-muted">ما با دانشگاه‌های خصوصی ترکیه همکاری رسمی داریم؛ به همین دلیل مشاوره و گرفتن پذیرش برای دانشجو هزینه‌ای ندارد. هدف ما این است که با اطلاعات درست و هزینهٔ روشن تصمیم بگیرید.</p>
-          <Link href="/about" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline">دربارهٔ ما بیشتر بخوانید <IconArrow className="h-4 w-4" /></Link>
+          <p className="mt-4 leading-9 text-muted">ما با دانشگاه‌های خصوصی ترکیه همکاری رسمی داریم؛ به همین دلیل مشاوره و گرفتن پذیرش برای دانشجو هزینه‌ای ندارد. هدف ما این است که با اطلاعات درست و هزینه روشن تصمیم بگیرید.</p>
+          <Link href="/about" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline">درباره ما بیشتر بخوانید <IconArrow className="h-4 w-4" /></Link>
         </div>
         <ul className="space-y-3">
           {PROMISES.map((t) => (
@@ -112,6 +113,8 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+
+      <Faq />
 
       {/* final call */}
       <section className="relative isolate overflow-hidden rounded-[40px] bg-brand px-6 py-14 text-center text-white shadow-[0_30px_70px_rgba(214,39,56,0.3)] md:py-20">

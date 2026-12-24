@@ -22,7 +22,7 @@ export default function AdminHome() {
             <Stat label="ایمپورت در انتظار تأیید" value={data.pending_imports} />
           </div>
 
-          <Card title="درخواست‌ها بر اساس وضعیت" right={<A href="/admin/applications">مشاهدهٔ فهرست</A>}>
+          <Card title="درخواست‌ها بر اساس وضعیت" right={<A href="/admin/applications">مشاهده فهرست</A>}>
             <div className="flex flex-wrap gap-4">
               {Object.entries(data.applications as Record<string, number>).map(([status, n]) => (
                 <span key={status} className="flex items-center gap-2 text-sm"><Badge value={status} /><b>{n}</b></span>
@@ -34,7 +34,7 @@ export default function AdminHome() {
             {data.recent_applications.length === 0 ? <Empty>هنوز درخواست ارسال‌شده‌ای نیست.</Empty> : (
               <TableWrap>
                 <table className="w-full text-sm">
-                  <thead><tr><th className={th}>شناسهٔ برنامه</th><th className={th}>ترم</th><th className={th}>وضعیت</th><th className={th}>آخرین تغییر</th><th className={th} /></tr></thead>
+                  <thead><tr><th className={th}>شناسه برنامه</th><th className={th}>ترم</th><th className={th}>وضعیت</th><th className={th}>آخرین تغییر</th><th className={th} /></tr></thead>
                   <tbody>
                     {data.recent_applications.map((a: Obj) => (
                       <tr key={a.id} className="border-t border-slate-100">
@@ -53,7 +53,7 @@ export default function AdminHome() {
             <ul className="grid gap-3 text-sm md:grid-cols-2">
               <li className="rounded-2xl bg-slate-50 p-4"><A href="/admin/import">ایمپورت برنامه‌ها</A><p className="mt-1 text-muted">آپلود فایل JSON، پیش‌نمایش تغییرات (جدید / تغییرکرده) و سپس تأیید یا رد.</p></li>
               <li className="rounded-2xl bg-slate-50 p-4"><A href="/admin/applications">درخواست‌ها</A><p className="mt-1 text-muted">تغییر وضعیت، پیام برای دانشجو، یادداشت داخلی، درخواست مدرک و تأیید/رد مدارک.</p></li>
-              <li className="rounded-2xl bg-slate-50 p-4"><A href="/admin/students">دانشجویان</A><p className="mt-1 text-muted">جستجو و مشاهدهٔ پروفایل، اطلاعات و درخواست‌های هر دانشجو.</p></li>
+              <li className="rounded-2xl bg-slate-50 p-4"><A href="/admin/students">دانشجویان</A><p className="mt-1 text-muted">جستجو و مشاهده پروفایل، اطلاعات و درخواست‌های هر دانشجو.</p></li>
               <li className="rounded-2xl bg-slate-50 p-4"><A href="/programs">کاتالوگ عمومی</A><p className="mt-1 text-muted">همان چیزی که دانشجویان می‌بینند.</p></li>
             </ul>
           </Card>

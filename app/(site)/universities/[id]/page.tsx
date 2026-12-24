@@ -17,10 +17,10 @@ const FIELDS: [string, string][] = [
   ['language_exam_schedule', 'زمان‌بندی آزمون زبان'],
   ['application_documents', 'مدارک لازم برای ثبت‌نام'],
   ['deposit_policy', 'سیاست ودیعه'],
-  ['payment_plan', 'برنامهٔ پرداخت شهریه'],
+  ['payment_plan', 'برنامه پرداخت شهریه'],
   ['advance_payment_benefit', 'مزایای پرداخت نقدی / پیش‌پرداخت'],
   ['sibling_benefit', 'تخفیف خواهر و برادر'],
-  ['foundation_program', 'دورهٔ آمادگی (فاندیشن)'],
+  ['foundation_program', 'دوره آمادگی (فاندیشن)'],
 ];
 
 function Section({ title, html, open: initial = false }: { title: string; html: string; open?: boolean }) {
@@ -48,7 +48,7 @@ function Detail() {
   const empty = fixed.length + extra.length === 0;
   return (
     <>
-      <p className="mb-4 text-sm"><A href="/universities">← همهٔ دانشگاه‌ها</A></p>
+      <p className="mb-4 text-sm"><A href="/universities">← همه دانشگاه‌ها</A></p>
       <Card>
         <div className="flex flex-wrap items-center gap-5">
           <UniversityMark name={u.institution_name} id={u.has_logo ? u.univ_key : null} logoV={u.logo_v} size="h-28 w-40" px={480} />
@@ -60,7 +60,7 @@ function Detail() {
               {site && <a href={site.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-bold text-brand hover:underline" dir="ltr"><IconGlobe className="h-4 w-4" />{site.label}</a>}
             </div>
           </div>
-          {u.programs_count > 0 && <Link href={`/programs?institutionId=${u.univ_key}`} className={btn}>{u.programs_count.toLocaleString('en-US')} برنامهٔ تحصیلی ←</Link>}
+          {u.programs_count > 0 && <Link href={`/programs?institutionId=${u.univ_key}`} className={btn}>{u.programs_count.toLocaleString('en-US')} برنامه تحصیلی ←</Link>}
         </div>
       </Card>
 

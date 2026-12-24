@@ -72,7 +72,7 @@ export default function ImportPage() {
         </Card>
       )}
 
-      <Card title="تاریخچهٔ ایمپورت‌ها">
+      <Card title="تاریخچه ایمپورت‌ها">
         {history.data?.length === 0 ? <Empty>هنوز ایمپورتی انجام نشده است.</Empty> : (
           <TableWrap>
             <table className="w-full text-sm">
@@ -90,7 +90,7 @@ export default function ImportPage() {
           </TableWrap>
         )}
       </Card>
-      <p className="flex gap-5 text-sm"><A href="/programs">مشاهدهٔ برنامه‌ها ←</A><A href="/universities">مشاهدهٔ دانشگاه‌ها ←</A></p>
+      <p className="flex gap-5 text-sm"><A href="/programs">مشاهده برنامه‌ها ←</A><A href="/universities">مشاهده دانشگاه‌ها ←</A></p>
     </>
   );
 }

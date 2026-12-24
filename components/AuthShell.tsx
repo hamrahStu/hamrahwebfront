@@ -12,19 +12,19 @@ export function AuthShell({ tone = 'student', title, sub, points, children, foot
 }) {
   const admin = tone === 'admin';
   return (
-    <div className={`mx-auto grid max-w-4xl overflow-hidden rounded-[36px] border shadow-[0_30px_90px_rgba(30,40,80,0.14)] md:grid-cols-2 ${admin ? 'border-navy-700 bg-navy-900' : 'border-rose-200/60 bg-white/85'}`}>
-      <div className={`order-2 p-8 text-white md:order-1 md:p-10 ${admin ? 'bg-gradient-to-br from-navy-900 to-navy' : 'bg-gradient-to-br from-navy via-navy to-navy-700'}`}>
+    <div className={`mx-auto grid overflow-hidden rounded-[36px] border shadow-[0_30px_90px_rgba(30,40,80,0.14)] ${admin ? 'max-w-md border-navy-700 bg-navy-900' : 'max-w-4xl md:grid-cols-2 border-rose-200/60 bg-white/85'}`}>
+      {!admin && <div className={`order-2 p-8 text-white md:order-1 md:p-10 ${admin ? 'bg-gradient-to-br from-navy-900 to-navy' : 'bg-gradient-to-br from-navy via-navy to-navy-700'}`}>
         <div className="mb-8 flex items-center gap-2">
           <LogoMark height={44} tile />
           <div><div className="font-extrabold">{SITE.name}</div><div className="text-xs text-white/70">{admin ? 'پنل مدیریت' : SITE.tagline}</div></div>
         </div>
-        <h2 className="mb-4 text-2xl font-extrabold leading-9">{admin ? 'ورود ویژهٔ کارشناسان و مدیران' : 'مسیر تحصیل در ترکیه از اینجا شروع می‌شود'}</h2>
+        <h2 className="mb-4 text-2xl font-extrabold leading-9">{admin ? 'ورود ویژه کارشناسان و مدیران' : 'مسیر تحصیل در ترکیه از اینجا شروع می‌شود'}</h2>
         <ul className="space-y-3 text-sm leading-7 text-white/85">
           {points.map((p) => (
             <li key={p} className="flex items-start gap-2"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/20"><IconCheck className="h-3 w-3" /></span>{p}</li>
           ))}
         </ul>
-      </div>
+      </div>}
       <div className={`order-1 p-8 md:order-2 md:p-10 ${admin ? 'text-white' : ''}`}>
         <h1 className="mb-1 text-2xl font-extrabold">{title}</h1>
         <p className={`mb-6 text-sm ${admin ? 'text-slate-400' : 'text-muted'}`}>{sub}</p>

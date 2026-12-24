@@ -5,7 +5,7 @@ import { SITE_URL } from '@/lib/seo';
 const API = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4010/api').replace(/\/+$/, '');
 const STATIC: [string, number, MetadataRoute.Sitemap[number]['changeFrequency']][] = [
   ['/', 1, 'daily'], ['/programs', 0.9, 'daily'], ['/universities', 0.9, 'weekly'], ['/scholarships', 0.6, 'monthly'],
-  ['/faq', 0.6, 'monthly'], ['/about', 0.5, 'monthly'], ['/contact', 0.5, 'monthly'], ['/register', 0.4, 'yearly'],
+  ['/about', 0.5, 'monthly'], ['/contact', 0.5, 'monthly'], ['/register', 0.4, 'yearly'],
 ];
 
 async function json<T>(path: string): Promise<T | null> {

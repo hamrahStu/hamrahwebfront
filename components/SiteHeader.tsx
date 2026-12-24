@@ -94,7 +94,7 @@ export function SiteFooter() {
         <div>
           <Logo onDark />
           <p className="mt-5 max-w-sm text-sm leading-8 text-white/70">
-            همراه دانشجو (HD EDUCATION) مجموعهٔ مشاورهٔ تحصیلی در استانبول است؛ از انتخاب رشته و دانشگاه تا پذیرش، اقامت و استقرار در ترکیه، کنار دانشجویان ایرانی هستیم.
+            همراه دانشجو (HD EDUCATION) مجموعه مشاوره تحصیلی در استانبول است؛ از انتخاب رشته و دانشگاه تا پذیرش، اقامت و استقرار در ترکیه، کنار دانشجویان ایرانی هستیم.
           </p>
           <div className="mt-6 flex items-center gap-2.5">
             {c.instagram && <a className={social} href={`https://www.instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام"><IconInstagram className="h-5 w-5" /></a>}
@@ -111,7 +111,7 @@ export function SiteFooter() {
             <Link className={link} href="/programs">رشته‌ها</Link>
             <Link className={link} href="/universities">دانشگاه‌ها</Link>
             <Link className={link} href="/scholarships">بورسیه‌ها</Link>
-            <Link className={link} href="/faq">سوالات متداول</Link>
+            <Link className={link} href="/#faq">سوالات متداول</Link>
             <Link className={link} href="/about">درباره ما</Link>
           </nav>
         </div>
@@ -138,13 +138,13 @@ export function SiteFooter() {
             {c.email && <li className="flex gap-3"><IconMail className="mt-0.5 h-5 w-5 shrink-0 text-[#ff7b88]" /><a dir="ltr" className={link} href={`mailto:${c.email}`}>{c.email}</a></li>}
             {c.hours && <li className="flex gap-3 text-white/70"><IconClock className="mt-0.5 h-5 w-5 shrink-0 text-[#ff7b88]" /><span>{c.hours}</span></li>}
           </ul>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-white transition hover:bg-brand-dark"><IconWhatsApp className="h-5 w-5" /> مشاورهٔ رایگان در واتساپ</a>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-white transition hover:bg-brand-dark"><IconWhatsApp className="h-5 w-5" /> مشاوره رایگان در واتساپ</a>
         </div>
       </div>
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/55 sm:flex-row">
-          <span>© 2026 {SITE.name} · HD EDUCATION. همهٔ حقوق محفوظ است.</span>
+          <span>© 2026 {SITE.name} · HD EDUCATION. همه حقوق محفوظ است.</span>
           <span>استانبول، ترکیه</span>
         </div>
       </div>

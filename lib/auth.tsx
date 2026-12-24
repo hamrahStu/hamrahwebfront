@@ -6,7 +6,7 @@ export interface User { id: string; email?: string; role: 'student' | 'admin'; f
 interface AuthState {
   user: User | null;
   loading: boolean;
-  login(email: string, password: string): Promise<User>;
+  login(email: string, password: string, remember?: boolean): Promise<User>;
   logout(): Promise<void>;
 }
 
@@ -33,9 +33,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { cancelled = true; window.removeEventListener('hw:logout', onLogout); };
   }, []);
 
-  const login = useCallback(async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string, remember = true) => {
     const t = await api<{ accessToken: string; refreshToken: string }>('/auth/login', { json: { email, password }, auth: false });
-    tokens.set(t.accessToken, t.refreshToken);
+    tokens.set(t.accessToken, t.refreshToken, remember);
     const me = await api<User>('/auth/me');
     setUser(me);
     return me;

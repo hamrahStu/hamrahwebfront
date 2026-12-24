@@ -11,12 +11,12 @@ export function RequireAuth({ admin, children }: { admin?: boolean; children: Re
     return (
       <Card className="mx-auto mt-10 max-w-md text-center">
         <p className="mb-3 text-sm">برای دیدن این صفحه ابتدا وارد حساب خود شوید.</p>
-        <A href={admin ? '/admin/login' : '/login'}>{admin ? 'ورود مدیران' : 'ورود دانشجویان'}</A>
+        <A href={admin ? '/admin/login' : '/login'}>{admin ? 'ورود ادمین' : 'ورود دانشجویان'}</A>
       </Card>
     );
   }
   if (admin && user.role !== 'admin') {
-    return <Card className="mx-auto mt-10 max-w-md text-center"><p className="text-sm text-red-700">این بخش فقط برای مدیران است.</p></Card>;
+    return <Card className="mx-auto mt-10 max-w-md text-center"><p className="text-sm text-red-700">این بخش فقط برای ادمین است.</p></Card>;
   }
   return <>{children}</>;
 }

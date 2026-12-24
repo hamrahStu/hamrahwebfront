@@ -78,7 +78,7 @@ function ProgramView({ id }: { id: string }) {
           </Card>
           <Card title="درخواست پذیرش">
             {terms.some((t) => isOpen(t.availability))
-              ? <p className="text-sm text-muted">برای ثبت درخواست، دکمهٔ «درخواست برای این ترم» را در جدول شهریه بزنید. درخواست شما به‌صورت پیش‌نویس ساخته می‌شود و می‌توانید بعداً کامل کنید.</p>
+              ? <p className="text-sm text-muted">برای ثبت درخواست، دکمه «درخواست برای این ترم» را در جدول شهریه بزنید. درخواست شما به‌صورت پیش‌نویس ساخته می‌شود و می‌توانید بعداً کامل کنید.</p>
               : <p className="text-sm text-muted">در حال حاضر هیچ ترمی برای ثبت‌نام باز نیست.</p>}
           </Card>
         </aside>

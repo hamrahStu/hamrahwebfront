@@ -28,7 +28,7 @@ export function UniversityShowcase({ universities }: { universities?: Obj[] | nu
           </Link>
         ) : <div key={i} className="h-56 animate-pulse rounded-[28px] bg-white/70" />)}
       </div>
-      <div className="mt-8 text-center"><Link href="/universities" className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-7 text-sm font-bold text-white transition hover:bg-navy-700">همهٔ دانشگاه‌ها <IconArrow className="h-4 w-4" /></Link></div>
+      <div className="mt-8 text-center"><Link href="/universities" className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-7 text-sm font-bold text-white transition hover:bg-navy-700">همه دانشگاه‌ها <IconArrow className="h-4 w-4" /></Link></div>
     </section>
   );
 }

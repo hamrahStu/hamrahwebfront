@@ -3,7 +3,7 @@ import { ContactForm } from '@/components/ContactForm';
 import { IconMail, IconPhone, IconPin, IconWhatsApp } from '@/components/icons';
 import { SITE, whatsappLink } from '@/lib/site';
 
-export const metadata = { title: 'تماس با ما', description: 'تماس با دفتر همراه دانشجو در استانبول؛ تلفن، واتساپ و پیام برای مشاورهٔ رایگان تحصیل در ترکیه.', alternates: { canonical: '/contact' } };
+export const metadata = { title: 'تماس با ما', description: 'تماس با دفتر همراه دانشجو در استانبول؛ تلفن، واتساپ و پیام برای مشاوره رایگان تحصیل در ترکیه.', alternates: { canonical: '/contact' } };
 
 const chipBase = 'inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition';
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-6xl">
       <div className="mb-9 text-center">
         <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-xs font-bold text-brand-dark">
-          <span className="h-2 w-2 rounded-full bg-brand" /> مشاورهٔ تحصیل در ترکیه
+          <span className="h-2 w-2 rounded-full bg-brand" /> مشاوره تحصیل در ترکیه
         </span>
         <h1 className="mt-4 text-3xl font-extrabold text-navy md:text-4xl">با ما در تماس باشید</h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-8 text-muted md:text-base">
@@ -57,7 +57,7 @@ export default function ContactPage() {
               <span className="mt-3 block h-1 w-12 rounded-full bg-brand" />
             </div>
 
-            <Block icon={<IconPhone className="h-5 w-5" />} title="خطوط مشاورهٔ دفتر ترکیه">
+            <Block icon={<IconPhone className="h-5 w-5" />} title="خطوط مشاوره دفتر ترکیه">
               <p className="mb-3 flex items-center gap-2 text-xs leading-6 text-white/70">
                 <IconWhatsApp className="h-4 w-4 shrink-0 text-[#4be585]" /> هر سه شماره در واتساپ هم فعال‌اند؛ به هرکدام که راحت‌ترید پیام بدهید.
               </p>
@@ -83,7 +83,7 @@ export default function ContactPage() {
 
             <Block icon={<IconPin className="h-5 w-5" />} title="نشانی دفتر">
               <p className="text-[15px] font-bold leading-7">{c.address}</p>
-              <p className="mt-1 text-xs leading-6 text-white/60">برای مراجعهٔ حضوری، لطفاً پیش از آمدن زمان ملاقات را با ما هماهنگ کنید.</p>
+              <p className="mt-1 text-xs leading-6 text-white/60">برای مراجعه حضوری، لطفاً پیش از آمدن زمان ملاقات را با ما هماهنگ کنید.</p>
             </Block>
 
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"

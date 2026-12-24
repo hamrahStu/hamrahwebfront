@@ -45,14 +45,14 @@ export function HomeHero({ available: availableCount }: { available?: number | n
         <IconSpark className="h-4 w-4 text-brand" /> مشاوره و اخذ پذیرش برای شما رایگان است
       </span>
       <h1 className="mx-auto mt-6 max-w-4xl text-[1.85rem] font-extrabold leading-[1.45] tracking-tight text-navy sm:text-5xl lg:text-[3.5rem]">
-        دانشگاه و رشتهٔ رویایی‌ات را<br /><span className="text-brand">در ترکیه پیدا کن</span>
+        دانشگاه و رشته رویایی‌ات را<br /><span className="text-brand">در ترکیه پیدا کن</span>
       </h1>
       <p className="mx-auto mt-6 max-w-2xl text-base leading-9 text-muted sm:text-lg">
-        همهٔ برنامه‌های دانشگاه‌های ترکیه با شهریهٔ واقعی و ترم باز؛ از انتخاب رشته تا روز اول دانشگاه، یک مشاور کنار توست.
+        همه برنامه‌های دانشگاه‌های ترکیه با شهریه واقعی و ترم باز؛ از انتخاب رشته تا روز اول دانشگاه، یک مشاور کنار توست.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link href="/programs" className="inline-flex h-13 items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-extrabold text-white shadow-[0_14px_30px_rgba(214,39,56,0.32)] transition hover:bg-brand-dark">دیدن رشته‌ها <IconArrow className="h-4 w-4" /></Link>
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex h-[52px] items-center gap-2 rounded-full border border-slate-300 bg-white px-6 text-sm font-extrabold text-navy transition hover:border-[#1fa855] hover:text-[#188a45]"><IconWhatsApp className="h-5 w-5 text-[#1fa855]" /> مشاورهٔ رایگان</a>
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex h-[52px] items-center gap-2 rounded-full border border-slate-300 bg-white px-6 text-sm font-extrabold text-navy transition hover:border-[#1fa855] hover:text-[#188a45]"><IconWhatsApp className="h-5 w-5 text-[#1fa855]" /> مشاوره رایگان</a>
       </div>
 
       {/* product preview */}

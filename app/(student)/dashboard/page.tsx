@@ -17,7 +17,7 @@ export default function Dashboard() {
   const count = (f: (a: Obj) => boolean) => list.filter(f).length;
   return (
     <>
-      <PageHeader title={`سلام ${user?.fullName ?? ''} 👋`} sub="خلاصهٔ وضعیت درخواست‌های شما"
+      <PageHeader title={`سلام ${user?.fullName ?? ''} 👋`} sub="خلاصه وضعیت درخواست‌های شما"
         right={<Link href="/programs" className={btn}>+ درخواست جدید</Link>} />
       <ErrorBox error={apps.error ?? notes.error} />
       {(() => {
@@ -32,7 +32,7 @@ export default function Dashboard() {
               <div className="mt-1 text-lg font-extrabold">{todo ? 'کارشناس مدرک جدیدی از شما خواسته است' : 'درخواست ناتمام خود را کامل کنید'}</div>
               <div className="mt-1 text-sm text-white/80" dir="auto">{tr('title', next.programs?.title) || `برنامه ${next.program_id}`}</div>
             </div>
-            <Link href={`/applications/${next.id}`} className="inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-bold text-brand transition hover:bg-rose-50">{todo ? 'بارگذاری مدرک' : 'ادامهٔ درخواست'}</Link>
+            <Link href={`/applications/${next.id}`} className="inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-bold text-brand transition hover:bg-rose-50">{todo ? 'بارگذاری مدرک' : 'ادامه درخواست'}</Link>
           </div>
         );
       })()}

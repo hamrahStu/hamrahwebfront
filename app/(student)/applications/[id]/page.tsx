@@ -101,7 +101,7 @@ function Wizard({ id }: { id: string }) {
               {current === 2 && <Card title="اطلاعات تحصیلی">{fieldGrid(EDUCATION)}{nav(EDUCATION)}</Card>}
               {current === 3 && (
                 <Card title="برنامه و ترم">
-                  <p className="mb-4 text-sm">شما برای برنامهٔ <b dir="auto">{tr('title', program.title)}</b> در <b dir="ltr">{program.institution}</b> درخواست می‌دهید.</p>
+                  <p className="mb-4 text-sm">شما برای برنامه <b dir="auto">{tr('title', program.title)}</b> در <b dir="ltr">{program.institution}</b> درخواست می‌دهید.</p>
                   <div className="max-w-xs"><Select label="ترم ثبت‌نام" value={application.academic_term ?? ''} options={openTerms.map((t) => ({ value: t, label: termFa(t) }))}
                     onChange={(e) => run(async () => { await api(`/applications/${id}`, { method: 'PATCH', json: { academic_term: e.target.value } }); reload(); }, 'ترم ذخیره شد')} /></div>
                   {nav([])}
@@ -123,7 +123,7 @@ function Wizard({ id }: { id: string }) {
                     <div className="flex justify-between gap-3 border-b border-slate-100 py-2 text-sm"><dt className="text-muted">مدارک</dt><dd className="font-bold">{documents.map((d: Obj) => DOC_TYPE_FA[d.type] ?? d.type).join('، ') || '—'}</dd></div>
                   </dl>
                   <p className={`rounded-2xl px-4 py-3 text-sm ${readiness.can_submit ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
-                    {readiness.can_submit ? '✓ همهٔ موارد لازم تکمیل است و می‌توانید درخواست را ارسال کنید.'
+                    {readiness.can_submit ? '✓ همه موارد لازم تکمیل است و می‌توانید درخواست را ارسال کنید.'
                       : `هنوز کامل نیست — اطلاعات ناقص: ${readiness.missing_details.map((m: string) => FIELD_FA[m] ?? m).join('، ') || 'ندارد'}؛ مدارک ناقص: ${readiness.missing_documents.map((m: string) => DOC_TYPE_FA[m] ?? m).join('، ') || 'ندارد'}`}
                   </p>
                   {nav([])}
@@ -168,7 +168,7 @@ function Wizard({ id }: { id: string }) {
         </div>
 
         <aside className="lg:sticky lg:top-5 lg:self-start">
-          <Card title="خلاصهٔ درخواست">
+          <Card title="خلاصه درخواست">
             <dl className="space-y-3 text-sm">
               <div><dt className="text-xs text-muted">دانشگاه</dt><dd className="font-bold" dir="ltr" style={{ textAlign: 'right' }}>{program.institution}</dd></div>
               <div><dt className="text-xs text-muted">مقطع</dt><dd className="font-bold">{QUAL_FA[program.qualification] ?? program.qualification}</dd></div>

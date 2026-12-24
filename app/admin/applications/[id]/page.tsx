@@ -53,7 +53,7 @@ function Detail({ id }: { id: string }) {
               <div key={k} className="flex justify-between gap-3 border-b border-slate-100 py-2 text-sm"><dt className="text-muted">{FIELD_FA[k]}</dt><dd className="font-bold" dir="auto">{detailValue(v)}</dd></div>
             ))}</dl>
             {Object.keys(sd).length === 0 && <p className="text-sm text-muted">دانشجو هنوز اطلاعاتی وارد نکرده است.</p>}
-            <p className="mt-3 text-xs text-muted">اطلاعات لحظهٔ ارسال در <code>application.snapshot</code> ثابت نگه داشته می‌شود.</p>
+            <p className="mt-3 text-xs text-muted">اطلاعات لحظه ارسال در <code>application.snapshot</code> ثابت نگه داشته می‌شود.</p>
           </Card>
 
           <Card title="تغییر وضعیت">

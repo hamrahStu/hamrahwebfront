@@ -18,20 +18,21 @@ export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [remember, setRemember] = useState(true);
   const [busy, setBusy] = useState(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true); setError(null); setInfo(null);
     try {
-      const me = await login(email, password);
+      const me = await login(email, password, remember);
       if (audience === 'admin' && me.role !== 'admin') {
         await logout();
-        throw new Error('این حساب مدیر نیست. از ورود دانشجویان استفاده کنید.');
+        throw new Error('این حساب ادمین نیست. از ورود دانشجویان استفاده کنید.');
       }
       if (audience === 'student' && me.role === 'admin') {
         await logout();
-        throw new Error('این حساب مدیر است. از «ورود مدیران» وارد شوید.');
+        throw new Error('این حساب ادمین است. از «ورود ادمین» وارد شوید.');
       }
       const next = sessionStorage.getItem(NEXT_KEY);
       sessionStorage.removeItem(NEXT_KEY);
@@ -47,20 +48,24 @@ export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
   return (
     <AuthShell
       tone={audience}
-      title={admin ? 'ورود مدیران' : 'ورود دانشجویان'}
-      sub={admin ? 'با حساب مدیریتی خود وارد شوید.' : 'برای ادامهٔ درخواست‌ها وارد حساب خود شوید.'}
+      title={admin ? 'ورود ادمین' : 'ورود دانشجویان'}
+      sub={admin ? 'با حساب مدیریتی خود وارد شوید.' : 'برای ادامه درخواست‌ها وارد حساب خود شوید.'}
       points={admin
         ? ['بررسی درخواست‌ها و تغییر وضعیت پرونده‌ها', 'بررسی و تأیید مدارک دانشجویان', 'مدیریت و به‌روزرسانی فهرست برنامه‌ها']
-        : ['جستجو در همهٔ برنامه‌های دانشگاه‌های ترکیه', 'ثبت درخواست در چند مرحلهٔ ساده', 'پیگیری وضعیت پرونده و پیام‌های کارشناسان']}
+        : ['جستجو در همه برنامه‌های دانشگاه‌های ترکیه', 'ثبت درخواست در چند مرحله ساده', 'پیگیری وضعیت پرونده و پیام‌های کارشناسان']}
       footer={admin
         ? <div className="flex flex-wrap items-center justify-between gap-2"><span>دانشجو هستید؟ <Link href="/login" className="font-semibold text-rose-300 hover:underline">ورود دانشجویان</Link></span><BackToSite /></div>
-        : <>حساب ندارید؟ <A href="/register">ثبت‌نام</A> · مدیر هستید؟ <A href="/admin/login">ورود مدیران</A></>}
+        : <>حساب ندارید؟ <A href="/register">ثبت‌نام</A> · ادمین هستید؟ <A href="/admin/login">ورود ادمین</A></>}
     >
       <form onSubmit={submit}>
         {admin
           ? <DarkField label="ایمیل" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
           : <Field label="ایمیل" type="email" required ltr autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />}
         <PasswordField label="رمز عبور" required dark={admin} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <label className={`mb-4 flex cursor-pointer items-center gap-2 text-sm ${admin ? 'text-slate-300' : 'text-slate-600'}`}>
+          <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 accent-[#d62738]" />
+          مرا به خاطر بسپار
+        </label>
         <ErrorBox error={error} /><OkBox msg={info} />
         <Button disabled={busy} className="w-full">{busy ? 'در حال ورود…' : 'ورود'}</Button>
         <button type="button" className={`mt-4 block w-full text-center text-sm font-semibold disabled:opacity-40 ${admin ? 'text-rose-300' : 'text-brand'}`} onClick={forgot} disabled={!email}>رمز عبور را فراموش کرده‌اید؟</button>

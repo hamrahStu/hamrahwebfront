@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'همراه دانشجو',
     short_name: 'همراه دانشجو',
-    description: 'تحصیل در ترکیه: برنامه‌ها، پذیرش و مشاورهٔ رایگان',
+    description: 'تحصیل در ترکیه: برنامه‌ها، پذیرش و مشاوره رایگان',
     start_url: '/',
     display: 'standalone',
     lang: 'fa',

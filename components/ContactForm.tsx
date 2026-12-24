@@ -37,12 +37,12 @@ export function ContactForm() {
     <form onSubmit={(e) => { e.preventDefault(); setDone(true); }} className="text-sm">
       <div className="grid gap-x-5 sm:grid-cols-2">
         <In label="نام و نام خانوادگی" name="name" maxLength={100} autoComplete="name" placeholder="مثلاً: نیما رضایی" />
-        <In label="شماره تماس" name="phone" type="tel" dir="ltr" maxLength={30} autoComplete="tel" placeholder="شمارهٔ موبایل شما" icon={<IconPhone className="h-5 w-5" />} />
+        <In label="شماره تماس" name="phone" type="tel" dir="ltr" maxLength={30} autoComplete="tel" placeholder="شماره موبایل شما" icon={<IconPhone className="h-5 w-5" />} />
       </div>
       <In label="ایمیل" name="email" type="email" dir="ltr" maxLength={150} autoComplete="email" placeholder="ایمیل فعال شما" icon={<IconMail className="h-5 w-5" />} />
       <Row label="چه کمکی از ما برمی‌آید؟" id={mid}>
         <textarea id={mid} name="message" required maxLength={2000} rows={6} className={`${box} resize-y p-4 leading-7`}
-          placeholder="مثلاً: رشتهٔ مورد علاقه، مقطع، بودجه یا هر سؤالی که دارید…" />
+          placeholder="مثلاً: رشته مورد علاقه، مقطع، بودجه یا هر سؤالی که دارید…" />
       </Row>
       {done && (
         <p role="status" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-7 text-amber-800">
