@@ -71,7 +71,7 @@ function ProgramView({ id }: { id: string }) {
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           <Card>
             <div className="flex flex-col items-center gap-2 text-center">
-              <UniversityMark name={p.institution} id={p.institution_id} size="h-24 w-36" />
+              <UniversityMark name={p.institution} id={p.institution_id} logoV={p.logo_v} size="h-24 w-36" />
               <div className="text-sm font-extrabold" dir="ltr">{p.institution}</div>
               {site && <a href={site.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-bold text-brand hover:underline" dir="ltr"><IconGlobe className="h-4 w-4" />{site.label}</a>}
             </div>

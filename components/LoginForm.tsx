@@ -1,5 +1,5 @@
 'use client';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { A, Button, ErrorBox, Field, OkBox } from '@/components/ui';
@@ -10,6 +10,7 @@ import { faMessage } from '@/lib/errors';
 
 /** Where to go after login when the user clicked "apply" while logged out. */
 export const NEXT_KEY = 'hw:next';
+const EMAIL_KEY = 'hw:email';
 
 export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
   const { login, logout } = useAuth();
@@ -21,11 +22,19 @@ export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
   const [remember, setRemember] = useState(true);
   const [busy, setBusy] = useState(false);
 
+  // "Remember me" also remembers the e-mail address on this device (never the password).
+  useEffect(() => {
+    const saved = localStorage.getItem(EMAIL_KEY);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of a browser-only value
+    if (saved) setEmail(saved);
+  }, []);
+
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true); setError(null); setInfo(null);
     try {
       const me = await login(email, password, remember);
+      if (remember) localStorage.setItem(EMAIL_KEY, email); else localStorage.removeItem(EMAIL_KEY);
       if (audience === 'admin' && me.role !== 'admin') {
         await logout();
         throw new Error('این حساب ادمین نیست. از ورود دانشجویان استفاده کنید.');
@@ -66,6 +75,7 @@ export function LoginForm({ audience }: { audience: 'student' | 'admin' }) {
           <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 accent-[#d62738]" />
           مرا به خاطر بسپار
         </label>
+        <p className={`-mt-2 mb-4 text-xs leading-6 ${admin ? 'text-slate-400' : 'text-slate-400'}`}>فعال: بعد از بستن مرورگر هم وارد می‌مانید و ایمیل شما یادآوری می‌شود. غیرفعال: با بستن مرورگر یا تب خارج می‌شوید.</p>
         <ErrorBox error={error} /><OkBox msg={info} />
         <Button disabled={busy} className="w-full">{busy ? 'در حال ورود…' : 'ورود'}</Button>
         <button type="button" className={`mt-4 block w-full text-center text-sm font-semibold disabled:opacity-40 ${admin ? 'text-rose-300' : 'text-brand'}`} onClick={forgot} disabled={!email}>رمز عبور را فراموش کرده‌اید؟</button>

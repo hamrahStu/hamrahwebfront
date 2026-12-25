@@ -82,7 +82,7 @@ export function ProgramCard({ p }: { p: Obj }) {
 
         {/* university */}
         <div className="flex flex-col items-center justify-center gap-2 border-y border-slate-100 py-6 text-center lg:border-x lg:border-y-0 lg:px-6 lg:py-0">
-          <UniversityMark name={p.institution} id={p.institution_id} size="h-24 w-36" />
+          <UniversityMark name={p.institution} id={p.institution_id} logoV={p.logo_v} size="h-24 w-36" />
           <div className="text-sm font-extrabold tracking-wide" dir="ltr">{p.institution}</div>
           {site && (
             <a href={site.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-bold text-brand hover:underline" dir="ltr">
