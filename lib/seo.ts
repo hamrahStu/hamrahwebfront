@@ -113,3 +113,31 @@ export const websiteJsonLd = () => ({
   inLanguage: 'fa',
   potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/programs?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
 });
+
+/** One published article (with its body and "read next" list). Kept for about a minute, so an edit or delete shows up quickly. */
+export async function getArticleForSeo(slug: string): Promise<Obj | null> {
+  'use cache';
+  cacheLife({ stale: 30, revalidate: 30, expire: 300 });
+  try {
+    const res = await fetch(`${API}/articles/${encodeURIComponent(slug)}`);
+    return res.ok ? ((await res.json()) as Obj) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function articleJsonLd(a: Obj, slug: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.summary ?? undefined,
+    datePublished: a.published_at,
+    dateModified: a.updated_at,
+    inLanguage: 'fa',
+    mainEntityOfPage: abs(`/articles/${encodeURIComponent(slug)}`),
+    image: a.has_cover ? [`${API}/articles/${a.id}/cover?w=1200&v=${a.cover_v}`] : undefined,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE_URL },
+  };
+}

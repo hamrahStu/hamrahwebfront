@@ -115,6 +115,7 @@ export function SiteFooter() {
             <Link className={link} href="/programs">رشته‌ها</Link>
             <Link className={link} href="/universities">دانشگاه‌ها</Link>
             <Link className={link} href="/scholarships">بورسیه‌ها</Link>
+            <Link className={link} href="/articles">مقالات</Link>
             <Link className={link} href="/#faq">سوالات متداول</Link>
             <Link className={link} href="/about">درباره ما</Link>
           </nav>

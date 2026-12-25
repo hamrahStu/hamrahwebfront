@@ -3,7 +3,7 @@ import { Suspense, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { RequireAuth } from '@/components/RequireAuth';
 import { Shell } from '@/components/Shell';
-import { IconCap, IconFile, IconGrid, IconUpload, IconUsers } from '@/components/icons';
+import { IconBook, IconCap, IconFile, IconGrid, IconUpload, IconUsers } from '@/components/icons';
 import { Loading } from '@/components/ui';
 import { useApi } from '@/lib/use-api';
 import type { Obj } from '@/lib/types';
@@ -15,6 +15,7 @@ function AdminShell({ children }: { children: ReactNode }) {
       { href: '/admin', label: 'نمای کلی', icon: IconGrid, exact: true },
       { href: '/admin/applications', label: 'درخواست‌ها', icon: IconFile, badge: overview.data?.applications?.submitted ?? 0 },
       { href: '/admin/students', label: 'دانشجویان', icon: IconUsers },
+      { href: '/admin/articles', label: 'مقالات', icon: IconBook },
       { href: '/admin/import', label: 'ایمپورت داده‌ها', icon: IconUpload },
       { href: '/admin/logos', label: 'لوگوی دانشگاه‌ها', icon: IconCap },
       { href: '/programs', label: 'برنامه‌ها', icon: IconCap },

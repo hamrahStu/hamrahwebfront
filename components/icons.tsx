@@ -22,6 +22,7 @@ export const IconUsers = base(<><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20
 export const IconGrid = base(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>);
 export const IconUpload = base(<><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" /></>);
 export const IconCap = base(<><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" /></>);
+export const IconBook = base(<><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3z" /><path d="M8 9h6M8 13h6" /></>);
 export const IconCheck = base(<path d="M5 12.5l4.5 4.5L19 7.5" />);
 export const IconFilter = base(<><path d="M4 6h16M7 12h10M10 18h4" /></>);
 export const IconArrow = base(<path d="M19 12H5M11 6l-6 6 6 6" />);
