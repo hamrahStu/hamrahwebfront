@@ -4,8 +4,8 @@ export const SITE = {
   name: 'همراه دانشجو',
   tagline: 'راهنمای تحصیل دانشجویان ایرانی در ترکیه',
   contact: {
-    // Placeholder: replace with the real address when the domain and mail service exist.
-    email: 'info@example.com',
+    // Temporary: Gmail until the domain exists; then switch to info@yourdomain (forwarding to Gmail).
+    email: 'hamrahstu@gmail.com',
     phone: '+90 541 860 1000',
     // The three office lines (calls inside Turkey). tel = international form for the call link.
     phones: [
