@@ -81,9 +81,11 @@ export function SiteFooter() {
     { icon: IconPhone, t: 'پشتیبانی تا روز استقرار' },
   ];
   return (
-    <footer className="mt-24 bg-navy text-white/80">
+    <footer className="relative mt-24 overflow-hidden bg-navy text-white/80">
+      {/* brand pattern, very faint, behind everything */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[url('/footer-pattern.webp')] bg-[length:420px_auto] bg-top opacity-[0.012] md:bg-[length:560px_auto]" />
       {/* trust strip */}
-      <div className="border-b border-white/10">
+      <div className="relative border-b border-white/10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 lg:grid-cols-4">
           {TRUST.map((x) => (
             <div key={x.t} className="flex items-center gap-3">
@@ -94,7 +96,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
         <div>
           <Logo onDark />
           <p className="mt-5 max-w-sm text-sm leading-8 text-white/70">
@@ -147,7 +149,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/55 sm:flex-row">
           <span>© 2026 {SITE.name} · HD EDUCATION. همه حقوق محفوظ است.</span>
           <span>استانبول، ترکیه</span>

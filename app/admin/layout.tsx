@@ -27,7 +27,7 @@ function AdminShell({ children }: { children: ReactNode }) {
 function AdminGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   if (pathname === '/admin/login') {
-    return <main className="relative isolate grid min-h-screen place-items-center overflow-hidden bg-navy px-4 py-10"><div className="dots absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" /><div className="absolute -end-24 -top-24 -z-10 h-96 w-96 rounded-full bg-brand/25 blur-[110px]" /><div className="absolute -bottom-32 -start-24 -z-10 h-96 w-96 rounded-full bg-navy-700/60 blur-[110px]" />{children}</main>;
+    return <main className="relative isolate grid min-h-screen place-items-center overflow-hidden bg-navy px-4 py-10">{/* flat navy + the brand pattern, repeated (pattern-tile.webp is cut to repeat exactly, so there are no seams) */}<div aria-hidden className="absolute inset-0 -z-10 bg-[url('/pattern-tile.webp')] bg-[length:170px_auto] bg-top opacity-[0.025] md:bg-[length:210px_auto]" />{children}</main>;
   }
   return <RequireAuth admin><AdminShell>{children}</AdminShell></RequireAuth>;
 }
