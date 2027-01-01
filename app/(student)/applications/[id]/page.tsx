@@ -1,6 +1,6 @@
 'use client';
 import { Suspense, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { DocumentsPanel } from '@/components/DocumentsPanel';
 import { A, Badge, Button, Card, ErrorBox, Field, Loading, OkBox, Select } from '@/components/ui';
 import { IconCheck } from '@/components/icons';
@@ -19,6 +19,7 @@ const NUMERIC = ['gpa', 'graduation_year'];
 const LTR_FIELDS = ['phone', 'passport_number', 'birth_date', 'gpa', 'graduation_year'];
 
 function Wizard({ id }: { id: string }) {
+  const router = useRouter();
   const app = useApi<Obj>(`/applications/${id}`);
   const me = useApi<Obj>('/me/details');
   const [step, setStep] = useState<number | null>(null);
@@ -42,6 +43,11 @@ function Wizard({ id }: { id: string }) {
   async function run(fn: () => Promise<void>, success?: string) {
     setBusy(true); setError(null); setOk(null);
     try { await fn(); if (success) setOk(success); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  }
+
+  async function deleteDraft() {
+    if (!window.confirm('این پیش‌نویس و همه فایل‌های بارگذاری‌شده‌اش برای همیشه حذف می‌شود. ادامه می‌دهید؟')) return;
+    await run(async () => { await api(`/applications/${id}`, { method: 'DELETE' }); router.replace('/applications'); });
   }
 
   /** Save the fields of the current step (if any) and go to another step. */
@@ -176,6 +182,7 @@ function Wizard({ id }: { id: string }) {
               {isDraft && (<div><dt className="mb-1 text-xs text-muted">پیشرفت</dt><dd><div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-brand" style={{ width: `${(current / 6) * 100}%` }} /></div></dd></div>)}
             </dl>
             <p className="mt-4 text-xs leading-6 text-muted">اطلاعات در هر مرحله ذخیره می‌شود؛ هر وقت خواستید می‌توانید برگردید و ادامه دهید.</p>
+            {isDraft && <button disabled={busy} onClick={deleteDraft} className="mt-4 text-xs font-bold text-red-700 hover:underline disabled:opacity-50">حذف این پیش‌نویس</button>}
           </Card>
           {!isDraft && <ContactConsultant program={tr('title', program.title)} />}
         </aside>

@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
+import { api } from '@/lib/api';
 import { Badge, btn, Card, Empty, ErrorBox, Loading, PageHeader } from '@/components/ui';
 import { QUAL_FA, fmtDate, termFa } from '@/lib/fa';
 import { tr } from '@/lib/translations';
@@ -8,10 +10,21 @@ import type { Obj } from '@/lib/types';
 
 export default function MyApplications() {
   const apps = useApi<Obj[]>('/applications');
+  const [error, setError] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  // "open" = not rejected / completed (the backend allows at most 5 at a time)
+  const openCount = (apps.data ?? []).filter((a) => a.status !== 'rejected' && a.status !== 'completed').length;
+
+  async function remove(a: Obj) {
+    if (!window.confirm('این پیش‌نویس و همه فایل‌های بارگذاری‌شده‌اش برای همیشه حذف می‌شود. ادامه می‌دهید؟')) return;
+    setBusyId(a.id); setError(null);
+    try { await api(`/applications/${a.id}`, { method: 'DELETE' }); apps.reload(); }
+    catch (e) { setError((e as Error).message); } finally { setBusyId(null); }
+  }
   return (
     <>
-      <PageHeader title="درخواست‌های من" sub="پیش‌نویس‌ها و درخواست‌های ارسال‌شده" right={<Link href="/programs" className={btn}>+ درخواست جدید</Link>} />
-      <ErrorBox error={apps.error} />
+      <PageHeader title="درخواست‌های من" sub={`پیش‌نویس‌ها و درخواست‌های ارسال‌شده · ${openCount} از ۵ درخواست باز`} right={<Link href="/programs" className={btn}>+ درخواست جدید</Link>} />
+      <ErrorBox error={apps.error ?? error} />
       {apps.loading && <Loading />}
       {apps.data?.length === 0 && <Empty>هنوز درخواستی ندارید.</Empty>}
       {apps.data?.map((a) => (
@@ -29,6 +42,7 @@ export default function MyApplications() {
               )}
               <Badge value={a.status} />
               <Link href={`/applications/${a.id}`} className="rounded-full bg-brand-soft px-4 py-2 text-sm font-bold text-brand">{a.status === 'draft' ? 'ادامه' : 'مشاهده'}</Link>
+              {a.status === 'draft' && <button disabled={busyId === a.id} onClick={() => remove(a)} className="rounded-full px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50">{busyId === a.id ? '…' : 'حذف'}</button>}
             </div>
           </div>
         </Card>
