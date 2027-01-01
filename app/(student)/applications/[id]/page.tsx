@@ -16,7 +16,12 @@ const STEPS = ['اطلاعات شخصی', 'اطلاعات تحصیلی', 'برن
 const PERSONAL = ['first_name', 'last_name', 'phone', 'birth_date', 'nationality', 'gender', 'passport_number', 'country_of_residence', 'address'];
 const EDUCATION = ['last_degree', 'gpa', 'previous_major', 'previous_institution', 'graduation_year'];
 const NUMERIC = ['gpa', 'graduation_year'];
-const LTR_FIELDS = ['phone', 'passport_number', 'birth_date', 'gpa', 'graduation_year'];
+const LTR_FIELDS = ['phone', 'passport_number', 'birth_date', 'gpa', 'graduation_year', 'first_name', 'last_name', 'nationality', 'country_of_residence', 'address'];
+// Examples shown inside some empty boxes (Latin letters, as in the passport)
+const PLACEHOLDER: Record<string, string> = {
+  nationality: 'Iranian', passport_number: 'A12345678',
+  country_of_residence: 'Turkey', address: 'Street, District, City',
+};
 
 function Wizard({ id }: { id: string }) {
   const router = useRouter();
@@ -71,7 +76,7 @@ function Wizard({ id }: { id: string }) {
   const control = (k: string) => {
     if (k === 'gender') return <Select key={k} label={FIELD_FA[k]} value={val(k)} onChange={edit(k)} options={GENDER_OPTIONS} />;
     if (k === 'last_degree') return <Select key={k} label={FIELD_FA[k]} value={val(k)} onChange={edit(k)} options={DEGREE_OPTIONS} />;
-    return <Field key={k} label={FIELD_FA[k]} value={val(k)} onChange={edit(k)} ltr={LTR_FIELDS.includes(k)}
+    return <Field key={k} label={FIELD_FA[k]} value={val(k)} onChange={edit(k)} ltr={LTR_FIELDS.includes(k)} placeholder={PLACEHOLDER[k]}
       type={k === 'birth_date' ? 'date' : NUMERIC.includes(k) ? 'number' : 'text'} step={k === 'gpa' ? '0.01' : undefined} />;
   };
   const fieldGrid = (keys: string[]) => <div className="grid grid-cols-1 gap-x-5 md:grid-cols-2">{keys.map(control)}</div>;
@@ -103,7 +108,14 @@ function Wizard({ id }: { id: string }) {
                 })}
               </ol>
 
-              {current === 1 && <Card title="اطلاعات شخصی">{fieldGrid(PERSONAL)}{nav(PERSONAL)}</Card>}
+              {current === 1 && (
+                <Card title="اطلاعات شخصی">
+                  <p className="mb-5 rounded-2xl bg-sky-50 px-4 py-3 text-sm leading-7 text-sky-900">
+                    لطفاً این صفحه را <b>با حروف انگلیسی (لاتین)</b> و <b>دقیقاً مطابق پاسپورت</b> پر کنید؛ دانشگاه‌ها و اداره اقامت فقط همین اطلاعات را می‌پذیرند.
+                  </p>
+                  {fieldGrid(PERSONAL)}{nav(PERSONAL)}
+                </Card>
+              )}
               {current === 2 && <Card title="اطلاعات تحصیلی">{fieldGrid(EDUCATION)}{nav(EDUCATION)}</Card>}
               {current === 3 && (
                 <Card title="برنامه و ترم">

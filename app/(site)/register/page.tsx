@@ -29,7 +29,7 @@ export default function RegisterPage() {
       footer={<>قبلاً ثبت‌نام کرده‌اید؟ <A href="/login">ورود</A></>}
     >
       <form onSubmit={submit}>
-        <Field label="نام و نام خانوادگی" required minLength={2} autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+        <Field label="نام و نام خانوادگی (با حروف انگلیسی)" required minLength={2} autoComplete="name" ltr hint="همان‌طور که در پاسپورت نوشته شده است؛ با حروف انگلیسی (لاتین)" value={fullName} onChange={(e) => setFullName(e.target.value)} />
         <Field label="ایمیل" type="email" required ltr autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <PasswordField label="رمز عبور" required minLength={8} autoComplete="new-password" hint="حداقل ۸ کاراکتر" value={password} onChange={(e) => setPassword(e.target.value)} />
         <ErrorBox error={error} /><OkBox msg={info} />
